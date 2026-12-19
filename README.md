@@ -6,7 +6,6 @@ Manual, printable forms, and study tool that accompany the paper
 
 The paper derives six requirements (R1 to R6) that a study must meet to support claims about trust, reliance, and robot explanations, and specifies a protocol that meets all six. This repository turns that protocol into steps: a manual, forms for every step done on paper, and a study tool that plans the study, runs the sessions, and computes every measure.
 
-The protocol has not yet been run by its authors. All example data in this repository are synthetic.
 
 ## Contents
 
