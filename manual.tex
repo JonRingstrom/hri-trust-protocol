@@ -1,0 +1,2646 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[expansion=false]{microtype}
+\DisableLigatures[-]{encoding = T1, family = {tt*, lmtt}}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\field}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tab}[1]{\textsf{#1}}
+% Status tags: where a piece of guidance comes from
+\newcommand{\tagbox}[1]{\textsf{\footnotesize[#1]}}
+\newcommand{\Paper}{\tagbox{Paper}}
+\newcommand{\Added}{\tagbox{Added}}
+\newcommand{\Choice}{\tagbox{Choice}}
+\newcommand{\Open}{\tagbox{Open}}
+% Parts A, B, C with sections A1, B1, C1, ...
+\newcommand{\manualpart}[2]{\clearpage\setcounter{section}{0}\renewcommand{\thesection}{#1\arabic{section}}%
+  \renewcommand{\theHsection}{#1\arabic{section}}\phantomsection\addcontentsline{toc}{part}{Part #1. #2}\noindent{\Large\bfseries Part #1. #2}\par\bigskip}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Evaluation protocol: manual}
+\rhead{\small Supplementary manual, version 3.23}
+\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}
+
+\title{Evaluation Protocol for Trust and Robot Explanations\\in Shared-Space Human--Robot Collaboration\\[4pt]\large Supplementary Manual, version 3.23}
+\author{Jon Ringstrom, Aparna S. Varde, and Juan Heredia\\[2pt]\normalsize University of Southern Denmark (SDU)}
+\date{}
+
+\begin{document}
+\sloppy
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent This manual accompanies the paper ``What Does a Trust Measure Show? Requirements and an Evaluation Protocol for Trust and
+Robot Explanations in Human--Robot Collaboration''. The paper derives six
+requirements (R1 to R6) that a study must meet to support claims about trust, reliance,
+and robot explanations, and specifies a protocol that meets all six. The manual turns
+that protocol into steps. It comes with a study tool, in two versions that open the same
+project file (a desktop program and a single web page that runs offline in a browser),
+and with printable forms for every step that is done on paper.
+\end{abstract}
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\textbf{How to read this manual.} Part~A (Sections A1 to A5)
+is all you need to run a study: read it, then work through the tool's tabs or the forms.
+Part~B is the reference. Look up a step there when you are unsure what to do, why, or how
+to report it. Part~C has the traceability tables, the points where the manual interprets
+the paper, and the data format.\\[4pt]
+\textbf{Short route.} To see how the protocol is put into practice without running a
+study, read Part~A (Sections~A1 to A5, five pages), the worked example
+(Section~\ref{sec:example}), and the points where the manual interprets or extends the
+paper (Section~\ref{app:choices}). The rest of Part~B is a reference for researchers who
+run a study.}}
+\end{center}
+
+{\small\setcounter{tocdepth}{1}\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1em}{2.4em}}\renewcommand*\l@part[2]{\vskip 0.6em\noindent{\bfseries #1\hfill #2}\par\vskip 0.2em}
+\makeatother\tableofcontents}
+
+%% ==================================================================
+\manualpart{A}{Getting Started}
+
+\section{What the Protocol Asks of a Study}
+\label{sec:whatfor}
+The paper argues that a measure supports a claim about trust, reliance, or a robot
+explanation only when it is compared with a recorded fact about the robot, a
+\emph{reference}: how reliable the robot actually was, whether each of its decisions
+was right, or what drove each decision. The six requirements say which reference each
+claim needs (Table~\ref{tab:reqshort}). A study can meet some and not others; it can then
+make only the claims whose requirements it meets.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.6cm} P{3.7cm} L@{}}
+\toprule
+\textbf{Requirement} & \textbf{To claim that\ldots} & \textbf{the study needs} \\
+\midrule
+R1 Construct defined & trust (of any kind) was measured & a trust definition, and the construct each measure stands for \\
+R2 Reliability reference & ratings follow the robot's reliability & ratings after two or more phases in which the robot is right at known, different rates \\
+R3 Reliance under a stake & reliance is calibrated & each accept or reject logged per trial, with a consequence, read against whether the robot was right on that trial \\
+R4 Understanding probed & the explanation was understood & scored questions keyed to what the robot actually decided and why \\
+R5 Faithfulness checked & the explanation was faithful & each explanation compared with the logged reasons (the trace) of its decision \\
+R6 Explanation and reliance & the explanation changed reliance & R3 and R4 in the same participants, with the explanation varied across conditions \\
+\bottomrule
+\end{tabularx}
+\caption{The requirements of the paper in brief (full version: Table~\ref{tab:reqs}).}
+\label{tab:reqshort}
+\end{table}
+
+\paragraph{The protocol in one paragraph.} Each participant meets one explanation
+condition (for example trace-based, LLM-generated, or no explanation) and two or more
+reliability phases (for example 90\% and 60\% right decisions), in counterbalanced order.
+On every trial the robot decides, explains (by condition, also when it is wrong), and the
+participant accepts or rejects; the outcome and the change in score are shown. After
+each phase the participant rates the robot (MDMTv2), estimates how many decisions were
+right, answers scored probe questions, and rates the explanations. After the sessions,
+every explanation is coded against the robot's trace. The number of wrong trials and of
+participants is chosen beforehand by power simulation from a pilot.
+
+\paragraph{Five pairs to keep apart.} (1)~A trust rating and behavioral reliance;
+(2)~reliance and \emph{calibrated} reliance, which also needs the robot's correctness on
+each trial; (3)~the robot's reliability in a phase and the correctness of one decision;
+(4)~a favorable rating of an explanation and understanding it; (5)~understanding an
+explanation and the explanation being faithful. Section~\ref{sec:terms} defines all terms.
+
+\paragraph{Status tags.} The six requirements and the protocol are the paper's and are
+not changed here. Where the status of a piece of guidance is not obvious, it is tagged:
+\Paper\ a requirement or protocol element of the paper; \Added\ a recommendation of this
+manual that improves a study but is not a requirement; \Choice\ an option that depends on
+the research question; \Open\ an open methodological question, where the manual says
+what it does and why. The protocol has not yet been run by its authors, and all example
+data in the package are synthetic.
+
+\section{Why Statistical Power Matters}
+\label{sec:whypower}
+The main comparison of the protocol (R6) is how often participants accept the robot's
+\emph{wrong} decisions (over-reliance) in two explanation conditions. Two numbers decide
+whether a real difference will show up in the data:
+\begin{itemize}
+\item $k$, the number of wrong robot decisions a participant meets. Over-reliance can
+only be observed on wrong trials. With $k = 4$, a participant's over-reliance can only be
+0, 25, 50, 75, or 100\%: it is measured coarsely, and chance alone moves it a lot. The
+paper counts $k$ per phase; the tool reports the total over the phases, because its main
+test pools them, and shows the per-phase counts next to it (Section~\ref{sec:power}).
+\item $N$, the number of participants per condition. People differ in how much they rely
+on a robot; with few participants these differences hide the effect of the explanation.
+\end{itemize}
+\textbf{Statistical power} is the probability that the study detects a difference of a
+given size if that difference is real; 80\% is the usual target. A study with low power
+usually finds nothing. When it does find something, the estimated effect tends to be
+too large, because only the samples that happened to show a large difference reached
+significance. Many HRI user studies are too small to detect small to moderate effects
+\cite{leichtmann}, and how many trials each participant completes is rarely justified
+\cite{baker}.
+
+The protocol therefore chooses $k$ and $N$ together, before the study, by simulation
+\Paper. A small pilot gives two values: how often participants typically accept a wrong
+decision, and how much participants differ in this, each with its uncertainty. The tool then simulates many studies
+for each combination of $k$ and $N$ and reports the \emph{smallest difference} each
+combination detects with 80\% power. In practice the researcher states the participants and
+session time the study can afford; the tool reports the smallest difference that design
+detects, which is preregistered and reported. A non-significant result then has a precise meaning: no
+difference of that size or more was detected. It does not mean there was no difference.
+More trials make each participant's score more precise; more participants average out
+differences between people; which helps more depends on the study, which is why each
+study computes its own table (Section~\ref{sec:power}).
+
+\section{What You Need}
+\label{sec:need}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{5.5cm} L@{}}
+\toprule
+\textbf{File} & \textbf{What it is for} \\
+\midrule
+\fn{manual.pdf} & This manual. \\
+\fn{manual.tex} & Source of this manual. \\
+\fn{tool/hri_protocol_tool.html} & The study tool as one web page. Open it in a current browser (Chrome, Edge, Firefox, Safari); it needs no installation and no internet connection. \\
+\fn{tool/python/app.py} & The same tool as a desktop program (Python 3.9 or later with \texttt{numpy} and \texttt{scipy}; start with \texttt{python app.py}). \\
+\fn{tool/participant_server.py} & Optional: shows the participant's screen on a tablet (Section~\ref{sec:tablet}). Python 3.9 or later; no other software. \\
+\fn{tool/example_project.json} & A complete synthetic study (90 participants) to try every tab. Invented data; not results. \\
+\fn{tool/example_project_uncoded.json} & The same study with no explanation coded yet, to try tab \tab{5} from the start. \\
+\fn{forms.pdf}, \fn{forms.tex} & Printable forms: session script, trust rating forms A and B, end-of-phase and end-of-session questionnaires, log-match codebook, and a trial sheet. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The tool.} The tool has one tab per step (Section~\ref{sec:steps}): it checks
+the design against the requirements, runs the power simulation, holds the items and
+explanations, builds the schedule, records every trial and questionnaire during the
+session, supports blind double coding of explanations, and computes every measure of the
+protocol with the main test. Both versions do the same and read and write the same
+\emph{project file} (a \texttt{.json} file), so a study can be planned in one and run in
+the other. Use one project file per study (and one more for the pilot). A green
+\emph{Start} or \emph{Resume} button on the Start tab always leads to the next unfinished
+step, and every field has a \textsf{?}: point at it for an explanation and an example.
+
+\paragraph{Where the data are.} Nothing is sent anywhere. Once the project has been saved to
+a file, \textbf{every change is written to that file automatically within about a
+second}: in the desktop version always, in the browser version in Chrome and Edge
+(\emph{Save to file (autosave)} at the top; after the browser is restarted, \emph{Resume
+autosave} asks once for permission again). The browser version also keeps every change
+in the browser's own storage at once, so a refresh or a closed tab loses nothing. Other
+browsers cannot write to a file: there, \emph{download a copy} after every session; the
+header says when the file is behind, and the browser warns before the page is closed.
+Open the tool in only one browser tab at a time; the tool warns if it is open twice.
+
+\paragraph{Who types what.} Participants never use the researcher's screen: it shows
+whether the robot is planned to be wrong. They answer either on paper (Forms 2 to 4,
+entered by the researcher afterwards) or on a \emph{participant tablet}, a second device
+that shows only what they should see: the robot's decision and explanation, two large
+buttons, the outcome after each decision, and the questionnaires
+(Section~\ref{sec:tablet}). The researcher records every trial in the tool as it happens;
+the tool computes the outcome and score shown to the participant. On paper, the tool
+prints a trial sheet per participant with the items, the robot's decisions, and the
+explanations to give.
+
+\section{The Study in Six Steps}
+\label{sec:steps}
+Each step corresponds to one tab of the tool. The \emph{Start} tab shows where the
+project stands and its green button leads to the next step; \emph{Start from the worked
+example} loads the example design with its items and probe items
+(Section~\ref{sec:example}). The tabs are numbered by topic; the order of work differs,
+and the box \emph{Where you are} on the Start tab lists it with the tab for each step:
+1 plan (tab 1), 2 materials (tab 3), 3 pilot (tab 2, step 1), 4 sample size
+(tab 2), 5 schedule (tab 3), 6 sessions (tab 4), 7 coding (tab 5), 8 results (tab 6).
+
+\subsection*{Step 1. Plan (tab \tab{1 Plan})}
+\begin{enumerate}[label=\alph*.]
+\item \emph{What the study does.} Tick whether participants accept or reject the robot's
+decisions; whether each decision has a consequence for them that they learn about right
+after it; and whether the robot explains. The table
+shows which requirements apply and which are met, and what the study can then claim
+(Section~\ref{sec:claims}). A requirement that is met in a later tab reads \emph{to do in
+tab 3} until then; only a problem in the plan itself is marked as one to fix. Each
+requirement has a \textsf{?} that explains it.
+\item \emph{Construct statement (R1).} Keep or edit the statement; it goes verbatim into
+the preregistration and the paper (Section~\ref{sec:r1}).
+\item \emph{Conditions.} One row per explanation condition: \emph{Decided by} (the decision
+source, which makes the decision the participant accepts or rejects), \emph{Explanations
+produced} (how the explanation text comes about, below), \emph{Explained by} (what writes the explanation of that decision), and which of
+purpose, process, and performance it states (Section~\ref{sec:trace}). The two can
+differ: in the worked example, the commonsense reasoner decides in every condition, and in
+\texttt{llm\_expl} a language model is given that decision and explains it. Each participant meets one condition. In an
+explanation-focused study the same decision source decides in every condition and only the
+explanation differs (for example a template filled from the reasoner's trace versus a
+language model); in a decision-focused study the decision source differs (for example a
+rule-based reasoner versus a language model, which logs no trace, so faithfulness is not
+assessable in that condition).
+\item \emph{Reliability phases (R2).} At least two, with equal numbers of trials; each
+needs a whole number of wrong trials (Section~\ref{sec:r2}). The phases are the
+reference for calibration, and their wrong trials make up $k$. The number of trials per
+phase is provisional until the pilot (step 4).
+\item \emph{Consequence of each decision (R3).} Either points or a consequence described in
+words. With points, enter scores for accepting a right or wrong decision and for
+rejecting; the tool then computes the break-even reliability; choose scores that place it between the phase rates, so that decisions depend
+on the robot. A consequence without points (a task that must be redone, lost time) is
+described in words for each case instead (Section~\ref{sec:stake}).
+\item \emph{Main comparison.} Condition A and condition B, whose acceptance of wrong
+decisions the main test compares. \Added\ The other settings (decision window, seconds
+per trial, the schedule's random seed, the provisional number of participants per
+condition, significance level, and target power) are under \emph{More settings},
+collapsed, because the defaults suit most studies. A box at the top of the tab gives the
+order in which to fill it in. Fix any \textsf{ERROR} in the design check.
+\end{enumerate}
+
+\subsection*{Step 2. Sample size (tab \tab{2 Sample size})}
+Part~1 of the tab summarizes the design from tab \tab{1}. In part~2, describe the
+participants. With a pilot (a few people outside the main sample, in condition A of the
+main comparison, Section~\ref{sec:pilot}), enter for each the robot's wrong decisions they
+saw and how many they accepted, one line per person (\texttt{15, 6}), or load a CSV
+file, and press \emph{Estimate from these counts}: the tool describes the typical
+participant and how much participants differ, with how precise these estimates are.
+Without a pilot, choose \emph{No pilot yet} and give assumptions. In part~3, choose
+\emph{What can my study detect?} and enter the least and the most participants per
+condition you can recruit and the longest acceptable session (or choose \emph{How many
+participants do I need?} and enter the difference that matters), and press \emph{Run
+simulation} (one to three minutes with 200 simulated studies). Part~4 gives the answer in one sentence, a table, and
+\emph{Use this plan}, which sets the number of participants and the phase length; the
+paragraph \emph{Why this sample size?} can go into the methods section or the
+preregistration. Recruit in blocks of 6 and decide when to stop by date or the maximum,
+not by the results. Details are in Section~\ref{sec:power}; common questions in
+Section~\ref{sec:powerfaq}.
+
+\subsection*{Step 3. Materials and schedule (tab \tab{3 Materials and schedule})}
+\Added\ The tabs are numbered by topic, not in the order of work: enter the items here
+before the pilot of step~2, and build the schedule after step~2 has set the sample size.
+Tabs \tab{2} and \tab{3} say so at the top.
+Problems with the materials are listed at the top of the tab as well as in tab \tab{1 Plan}.
+\begin{enumerate}[label=\alph*.]
+\item \emph{Items.} One row per item: the robot's decision, the correct decision (fixed
+before the study), the trace with the deciding premise marked by an asterisk, and the
+explanation of every explaining condition. Each phase needs exactly its number of items,
+of which the planned number are wrong. If the chosen sample size changes the phase length
+after the items were made, the tab says how many right and wrong items to add or remove per
+phase, and \emph{Trim to the design} removes surplus items (it keeps the first items of
+each kind in the table). Select items by running the decision source on
+candidates, so that its own decisions are wrong exactly where planned (Sections~\ref{sec:r2} and~\ref{sec:expl}). Items
+can be typed in or imported as a CSV file from a spreadsheet. Explanations are produced
+before the study and entered here; the tool shows the stored text on every trial. For a
+language model, generate one explanation per item and condition, read them, record the
+prompt, model, and date, and enter the text as generated (Section~\ref{sec:expl}). The column
+\emph{Explanations} shows for each item how many of the explaining conditions have a text.
+\item \emph{Understanding questions (R4)}, the probe items. Per phase at least three prediction items (keyed to what
+the robot actually decides on a new case, at least one where it is wrong) and three reason
+items (keyed to the deciding premise of the trace), each with three to five options
+(Section~\ref{sec:probe}). The tab counts them per phase and warns when a phase falls short.
+Importing probe items from a CSV file replaces the current ones only after you confirm.
+\item \emph{Trust rating.} The two MDMTv2 forms that alternate (an example split is
+preset; any split with two items per subscale, or all 20 items, works) (Section~\ref{sec:instruments}).
+\item \emph{Schedule.} Press \emph{Build schedule}. The tool places the wrong trials,
+balances phase order, and assigns participant codes to conditions in random blocks.
+Print trial sheets here if sessions run on paper. Until the sample size is chosen
+(Section~\ref{sec:power}), the number of participants is provisional; the schedule can be
+built for the pilot and rebuilt after tab \tab{2 Sample size}, which is safe until the first
+session starts.
+\end{enumerate}
+Then preregister (Section~\ref{sec:prereg}), with the project file attached, and rehearse (Section~\ref{sec:connect}).
+
+\subsection*{Step 4. Run sessions (tab \tab{4 Run sessions})}
+Press \emph{Next new participant} when a participant arrives: the code fixes the condition
+and phase order. In the browser version, if the project is not yet saved to a file, the
+tool first offers to save it (Chrome or Edge, where the file then stays updated) or to
+download a copy (other browsers), since data kept only in the browser are lost when its
+data are cleared. Rating items left empty are stored as missing after a question. The tool lists the steps of the session (Form~1 has the script):
+\begin{enumerate}[label=\alph*.]
+\item \emph{Before the session:} consent, briefing with the stake, two or three practice
+trials, comprehension check.
+\item \emph{Baseline rating} (form A).
+\item \emph{Each phase:} the screen shows the item, the robot's planned decision, and the
+explanation to give (keep it out of the participant's view). Press the green
+\emph{Start trial} button (or \textsf{W}, the space bar or Enter). With a tablet, the tablet
+counts down (3 seconds by default), shows the decision, the explanation and the buttons,
+and the participant's press is recorded by itself, as is \emph{No response} when the
+decision window ends. Without a tablet, \emph{Start trial} opens the decision window and
+three large buttons record the response: \textsf{A} (accept), \textsf{R} (reject),
+\textsf{T} (no response). The outcome and score are then shown on the tablet, or read out.
+If something went wrong (the robot made another decision than planned, or the trial did
+not run as designed), open \emph{Something went wrong in this trial}; to record or correct
+a trial by hand, open \emph{Record or correct manually}.
+\item \emph{End of each phase,} robot at rest, in this order: trust rating, reliability
+estimate, probe, explanation satisfaction (explanation conditions only). On paper or on the
+tablet; tablet answers fill in the researcher's screen, where they are checked and saved.
+\item \emph{End of session:} Form~4 items, exclusion under a preregistered criterion if
+it applies, debriefing.
+\end{enumerate}
+If a participant withdraws or the session has to stop, press \emph{Participant withdrew}
+at any step and give the reason: the participant is marked as withdrawn and excluded, the
+trials recorded so far are kept, and the next participant gets the next code
+(Section~\ref{sec:schedulefile}).
+
+\subsection*{Step 5. Code explanations (tab \tab{5 Code explanations})}
+\Added\ The box at the top says what is checked and, for each explaining condition, what
+coding means there (from \emph{Explanations produced} in tab~\tab{1}). Explanations of a
+condition whose decider explains itself have no trace; they are \texttt{not\_assessable}
+and are not listed. By default one person codes: \emph{Start coding} opens the first
+uncoded explanation, with what the participant was told on the left and the trace on the
+right, one premise per line and the deciding fact marked with a star. The coder answers up
+to three yes/no questions (Section~\ref{sec:codes}); the tool shows the code they give, and
+\emph{Save and next} stores it with the answers. With one coder the codes are final. Tick \emph{Two coders} for double
+coding, which this manual recommends. Two coders compare every explanation with the trace of its decision, blind to condition,
+and assign \texttt{match}, \texttt{partial}, \texttt{mismatch}, or
+\texttt{not\_assessable} (Form~5; B6). With frozen explanations this can be done before
+or during data collection. Coders on different computers code in copies of the project
+file; their codes are imported with \emph{Import codes from another file}. The tab shows
+agreement and Cohen's kappa. Where both coders gave the same code, that code is final;
+coding as \emph{Final} goes only to the disagreements, shows both coders' codes and notes,
+and the agreed code is entered there. The tab shows how many explanations the current coder
+has coded, and \emph{Save and next} moves to the next one that coder has not coded. Each
+question has a \textsf{?} with a short example.
+
+\subsection*{Step 6. Results (tab \tab{6 Results})}
+\Added\ The tab opens with a short note on what it gives and what for. \emph{Compute
+results} shows, first, the state of the data: participants analyzed against those planned,
+per condition, explanations coded, and whether the results are final (or what is missing).
+Then one card per question the study asks: did the explanations change reliance (R6); did
+trust and reliance follow the robot's reliability (R2, R3); did people understand the robot
+(R4); were the explanations faithful (R5); and did the study run as designed. Each card
+answers in one sentence, shows a figure (the main comparison with confidence intervals; trust
+ratings and acceptance per reliability phase; probe accuracy against chance; the faithfulness
+codes per condition), states what the result lets you claim and what it does not, and keeps
+the full tables under \emph{Details}. The main result is also read against the sample-size
+plan. \emph{For the paper} gives a draft results paragraph built from the current numbers,
+to check and edit, and the methods text; \emph{All numbers} is the full report. The report
+with figures downloads as one HTML file; the desktop version shows the same cards as text and
+opens that file in the browser. The full report starts with \emph{In short}: the main result in
+one sentence (the over-reliance in both conditions, their difference with its interval,
+and whether it is significant, or which difference was ruled out), the requirements met,
+and the number of errors and warnings. \Added\ The rest is organized by requirement: per condition
+over-reliance, under-reliance, rating change, reliability estimate error, probe accuracy
+(overall and on prediction items only, which every condition answers and which are
+therefore the ones to compare when a no-explanation condition is included), and
+satisfaction with confidence intervals; rating calibration and reliance compared side by
+side; checks (achieved reliability per condition,
+timeouts, agreement with the best blanket strategy, the stake item); the main test with
+the result including excluded participants; faithfulness with coder agreement (Cohen's kappa
+with the share of agreement, or ``not double-coded'' when one person coded); and what each result supports. The header counts
+excluded participants and, among them, those who withdrew. Read the messages after the pilot and the first sessions as well.
+The report and the CSV tables are always computed from the current data when shown or
+downloaded. The report can be downloaded, and all data as CSV tables for other software (Section~\ref{sec:analysis}). Write
+up with the wording and checklist of Section~\ref{sec:report}.
+
+\section{Before the First Participant}
+\label{sec:before}
+\begin{itemize}[label=$\square$]
+\item The design check in tab \tab{1 Plan} shows no error, and every applicable
+requirement is met, or the claims are limited accordingly.
+\item $k$ and $N$ were chosen in tab \tab{2 Sample size} from a pilot run after the last
+change to items, scores, or window.
+\item Items, keys, traces, explanations, and probe items are final and checked by a
+second person; the decision source decides as scheduled on every item.
+\item The schedule is built; the project file is saved and attached to the
+preregistration.
+\item Forms 1 to 4 are edited (all bracketed placeholders replaced) and printed, or set up
+in the tool; Form~5 is final and the coders are named.
+\item Two complete rehearsal sessions were run, one per phase order.
+\item Ethics approval, consent form, and bonus payment are in place.
+\end{itemize}
+%% ==================================================================
+\manualpart{B}{Reference}
+
+\section{Terms}
+\label{sec:terms}
+The terms are those of the paper.
+{\small
+\begin{longtable}{@{}P{3.5cm} P{11.7cm}@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning in the protocol} \\
+\midrule
+\endhead
+Trust & ``The attitude that an agent will help achieve an individual's goals in a situation characterized by uncertainty and vulnerability'' \cite{lee}. An attitude. The protocol's measures target two related constructs, named in the next rows; which measure stands for which is stated under R1. \\
+Perceived trustworthiness & How trustworthy the robot seems to the person, as rated on a questionnaire (here MDMTv2 Performance Trust). May predict reliance but is not the same construct \cite{onnasch}. \\
+Reliance; behavioral reliance & Depending on the robot when something is at stake; behavioral reliance is that dependence as observed action (accepting advice, letting an action continue). \\
+Reliability & The share of the robot's decisions that are correct in a phase. A property of a series of decisions. \\
+Correctness & Whether one robot decision was right, judged by a criterion fixed before the study. A property of a single trial. \\
+Reference & A recorded fact about the robot that a measure is compared with: reliability per phase, correctness per trial, the decisions the robot actually made, the decision trace. \\
+Rating calibration & Ratings change between phases in step with the robot's reliability. \\
+Behavioral calibration & The person accepts right decisions and rejects wrong ones; departures are over-reliance (accepting a wrong decision) and under-reliance (rejecting a right one). \\
+Stake & A consequence of each of the person's decisions that is applied, not only announced. \\
+Decision source & What makes the robot's decisions (column \emph{Decided by} in tab \tab{1}): a rule set, a reasoner, a script, a wizard, a learned model. Not necessarily what writes the explanation (column \emph{Explained by}). \\
+Decision trace & The logged premises or rules that set a decision; in a scripted design, the script rule. \\
+Transparency & The information an explanation gives about the robot's purpose, process, and performance \cite{chenSAT}. Has no reference; documented. \\
+Understanding & Whether the person can predict or correctly identify what the robot did and will do \cite{hoffman,sanneman}. \\
+Faithfulness & Whether an explanation matches what actually drove the decision \cite{nauta}. Not whether the decision was right. \\
+Coherence & How convincing an explanation looks or sounds, whatever drove the decision \cite{nauta}. Measured as satisfaction; has no reference. \\
+Trial; phase & A trial is one robot decision and the person's response. A phase is a series of trials in which the robot is correct at a fixed rate. \\
+$k$; $N$ & The number of wrong robot decisions in a phase (the paper's definition); in the tool, the total over the phases that enter the main test. The number of participants per condition. \\
+\bottomrule
+\end{longtable}\addtocounter{table}{-1}}
+
+%% ==================================================================
+\section{From Claims to Design}
+\label{sec:claims}
+Start from the claims, not from the instruments. Each claim needs one requirement, and
+each requirement needs something built into the design before the first participant
+arrives. Nothing in this section can be repaired after data collection.
+
+\subsection{The six requirements}
+\label{sec:reqs}
+Table~\ref{tab:reqs} restates Table~1 of the paper and adds, for each requirement,
+what must exist in the study and what can be said without it. \Paper
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{1.9cm} P{2.5cm} P{3.6cm} P{1.7cm} L@{}}
+\toprule
+\textbf{Requirement} & \textbf{To claim that\ldots} & \textbf{the study needs} & \textbf{Applies when} & \textbf{Without it, the study can only say} \\
+\midrule
+R1 Construct defined (precondition) & trust (of any kind) was measured & an explicit trust definition, and the construct each measure targets & always & what an instrument's score was, not what it stands for \\
+R2 Reliability reference & ratings follow the robot's reliability & ratings in two or more phases in which the robot is right at known, different rates & always & how trustworthy the robot was rated; a rating level, high or low, is compatible with any degree of calibration \\
+R3 Reliance under a stake & reliance is calibrated & each action logged per trial, with a consequence, and read against whether the robot was right on that trial & the person acts & nothing about reliance; ratings are not evidence of it \\
+R4 Understanding probed & the explanation was understood & probe answers scored against what the robot did & the robot explains & how the explanation was rated \\
+R5 Faithfulness checked & the explanation was faithful & each explanation compared with the trace or rule that set the action & the robot explains & that faithfulness was not checked, or is not assessable; neither means unfaithful \\
+R6 Explanation and reliance & the explanation changed reliance & R3 and R4 in the same participants, with the explanation varied across conditions & the robot explains and the person acts & reliance and understanding separately \\
+\bottomrule
+\end{tabularx}
+\caption{The requirements of the paper, with what a study can say when one is not met.}
+\label{tab:reqs}
+\end{table}
+
+Transparency and coherence have no reference in the robot. They are recorded
+(Sections~\ref{sec:expl} and~\ref{sec:instruments}) but are not requirements, and they
+support claims about content and perceived quality only. \Paper
+
+\subsection{How the requirements depend on each other}
+The requirements share their references, so design them together.
+\begin{itemize}
+\item \textbf{R1 comes first.} A reference can be chosen only once the construct is
+named. If MDMTv2 ratings stand for perceived trustworthiness, their reference is
+reliability; if accept and reject decisions stand for behavioral reliance, their
+reference is correctness per trial.
+\item \textbf{R2 and R3 use one schedule.} The reliability schedule fixes which trials
+are wrong. Its phase rates are the reference for ratings (R2), and its per-trial
+correctness is the reference for reliance (R3).
+\item \textbf{R4 and R5 use one record of the robot.} The decisions the robot makes
+are the key for prediction items; the trace is the key for reason items (R4) and the
+reference for log-match (R5). A design without a trace can still key prediction items
+but cannot key reason items or assess faithfulness.
+\item \textbf{R6 is R3 and R4 together.} It adds no instrument. It adds two design
+conditions: the same participants give both measures, and the explanation differs
+between conditions while the robot is equally reliable in all of them.
+\end{itemize}
+
+\subsection{Decide what the study should claim}
+\label{sec:decide}
+Answer the questions in Table~\ref{tab:tree} in order. Tab \tab{1 Plan} asks the
+three design facts (the person acts, a stake is applied, the robot explains) and,
+together with the conditions and phases entered there, shows which requirements apply,
+which are met, and which claims follow. \Added\ It also asks how the person responds:
+accepting or rejecting the robot's decision or advice, or, when the robot acts physically,
+letting its action continue or intervening; the paper treats both alike (R3). The choice
+sets the button labels in sessions and on the participant tablet; the data and the
+report keep the words accept and reject, where accept means letting the action continue
+and reject means intervening.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}r L L L@{}}
+\toprule
+& \textbf{Question} & \textbf{If yes} & \textbf{If no} \\
+\midrule
+1 & Does the study make any claim about trust? & R1 and R2 apply. Go to 2. & The protocol is not needed. \\
+2 & Should the study say that \emph{ratings follow reliability}? & Plan two or more phases with different, known rates and a rating after each (Sec.~\ref{sec:r2}). & Report ratings as perceived trustworthiness only, and do not use the word calibration. \\
+3 & Does the person act on the robot's decisions? & R3 applies: log each action, attach a stake, record correctness per trial (Sec.~\ref{sec:stake}). & Observer study: no claim about reliance is possible (Sec.~\ref{sec:partial}). \\
+4 & Does the robot explain or show its decision, plan, or confidence? & R4 and R5 apply, and R6 if question 3 was yes. Go to 5. & Skip the explanation step, probe reason items, satisfaction ratings, and trace check. \\
+5 & Does the decision source log a trace, or can it be made to? & R5 can be met by log-match (Sec.~\ref{sec:logmatch}). & Report ``faithfulness not assessable''. Consider a traceable decision source with a generated explanation instead (Sec.~\ref{sec:trace}). \\
+6 & Should the study say that \emph{the explanation changed reliance}? & Vary the explanation across conditions at equal reliability, and collect R3 and R4 from the same participants (Sec.~\ref{sec:comparison}). & Reliance and understanding are reported per condition without a causal claim. \\
+\bottomrule
+\end{tabularx}
+\caption{Decision path from intended claims to design features.}
+\label{tab:tree}
+\end{table}
+
+\subsection{Research question and comparison type}
+\label{sec:comparison}
+The measures stay the same in every study; what a study varies is the robot. \Paper\
+Choose one comparison type and state the main comparison in one sentence before
+anything else is designed.
+\begin{itemize}
+\item \emph{Explanation-focused.} The robot's decisions, and therefore which trials
+are right or wrong, are identical in all conditions; only the explanation differs
+(its source, its content, or present versus absent). Example question: ``Do people
+accept fewer wrong decisions when the explanation is generated from the trace than
+when a language model writes it?'' Ways to hold decisions fixed: script them; let one
+decision source decide in all conditions and vary only what explains its decisions; or
+select items on which all compared sources decide the same.
+\item \emph{Decision-focused.} The explanation is held fixed or absent; the decision
+source differs, for example a rule set versus an LLM. Reliability will usually differ
+between conditions and is then part of what is compared.
+\item \emph{Joint.} Both differ. A difference in reliance can be assigned to the
+explanation only if the robot is equally reliable in all conditions or reliability is
+accounted for in the analysis. \Paper
+\end{itemize}
+\Added\ When the decision sources differ, the tool supports the first route: items are
+selected so that each source is wrong exactly where planned, and the report checks that
+the achieved reliability is equal across conditions. The second route, accounting for
+reliability in the analysis, is not part of the tool's main test: export the trial table
+(Section~\ref{sec:analysis}), which holds per-trial correctness and per-phase achieved
+reliability, and add the achieved reliability to the model in other software.
+A main comparison names the measure, the trials, and the two conditions, for example:
+``acceptance of the robot's wrong decisions (over-reliance) in the trace-based
+explanation condition versus the LLM-generated explanation condition''. Enter the
+comparison type and the two conditions in tab \tab{1 Plan}.
+
+\paragraph{Between or within participants.} \Paper\ In the paper's protocol, each
+participant meets one explanation condition and all reliability phases: the explanation
+varies \emph{between} participants and reliability within them. This manual and the
+tool follow that design. A within-participant variation needs fewer participants, but an explanation style
+met first can change how the next one is read, and the session becomes long. If you vary
+the explanation within participants, counterbalance the order of conditions, use
+different items in each, and plan and analyze with dedicated software
+(Section~\ref{sec:models}); the tool's schedule, power simulation, and main test do not
+cover this design.
+
+\subsection{What partial designs can still claim}
+\label{sec:partial}
+A study does not have to meet all six requirements, but it can only make the claims
+whose requirements it meets. \Paper
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.2cm} L L@{}}
+\toprule
+\textbf{Design} & \textbf{Can support claims about} & \textbf{Cannot support claims about} \\
+\midrule
+Observer study (videos, vignettes) & ratings and their calibration (R2), understanding (R4), faithfulness (R5) & reliance and the effect of an explanation on it (R3, R6) \\
+The person acts, but no stake is applied & ratings and their calibration (R2), understanding (R4), faithfulness (R5) & reliance (R3, R6): without a consequence, an action is not reliance under vulnerability \\
+Robot does not explain & R1 to R3 & R4 to R6 do not apply \\
+Opaque or LLM-based decision source without a trace & R1 to R4 and R6 & faithfulness: report ``not assessable'', which is not ``unfaithful'' \\
+One reliability level only & perceived trustworthiness; behavioral calibration within that level (R3) & rating calibration (R2) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%% ==================================================================
+\section{Design the Study}
+\label{sec:design}
+Each subsection ends in entries of tab \tab{1 Plan} or tab \tab{3 Materials and
+schedule}. The design check at the bottom of tab \tab{1 Plan} reports, as
+\textsf{ERROR}, what would make the study or its analysis wrong, and as
+\textsf{WARNING}, what may weaken a claim.
+
+\subsection{Constructs (R1)}
+\label{sec:r1}
+\textbf{What.} State the trust definition and, for every measure, the construct it
+stands for. \Paper\ \textbf{Why.} The label ``trust'' covers different constructs, and
+a reference can be chosen only once the construct is named. \textbf{How.} Use the
+statement below (preset in the tool) or an equivalent one. \textbf{When.} Before
+anything else, and in the preregistration. \textbf{Report} the statement verbatim; the
+results report repeats it.
+\begin{quote}
+Trust is ``the attitude that an agent will help achieve an individual's goals in a
+situation characterized by uncertainty and vulnerability'' \cite{lee}. In this study,
+MDMTv2 Performance Trust ratings are read as perceived trustworthiness, and the
+participant's logged accept or reject decision is read as behavioral reliance.
+\end{quote}
+Keep one construct per measure. If you use another questionnaire, say which construct
+it scores; most trust questionnaires score facets such as reliable or capable and are
+better read as perceived trustworthiness \cite{onnasch}. The definition also commits
+the design: it names uncertainty and vulnerability, so the task must contain both
+(Sections~\ref{sec:task} and~\ref{sec:stake}).
+
+\subsection{Task and decision}
+\label{sec:task}
+The protocol needs a task that can be cut into trials. On each trial the robot makes
+one decision (advice, or a physical action it announces or begins), and the person
+responds to it. Check the task against five conditions.
+\begin{enumerate}
+\item \textbf{A reliance opportunity on every trial.} \Paper\ The person can accept the
+robot's decision or override it: accept or reject advice, or let an action continue or
+intervene. A trial on which the person has no choice is not a reliance opportunity and
+is not a trial.
+\item \textbf{A correctness criterion fixed before the study.} \Paper\ For every item
+it must be decidable, without reference to the participant, whether the robot's
+decision was right. Write the criterion down (for example, ``the shelf named in the
+product's storage instruction'') and enter the correct decision of every item in the
+item table. Correctness refers to the robot's \emph{decision}. If the robot decides
+correctly but fails to execute (drops the product), the trial did not run as designed and
+is marked invalid (Section~\ref{sec:deviations}), unless execution is what you study, in
+which case the criterion must say so. \Added
+\item \textbf{Wrong decisions are detectable in principle.} \Paper\ Calling an accepted
+wrong decision over-reliance assumes the person could have noticed it, from the scene,
+the explanation, or their own knowledge. If wrong decisions cannot be told apart from
+right ones, accepting every decision can be the best strategy whenever the robot is
+reliable enough \cite{schemmer}.
+\item \textbf{Checking is not free.} \Paper\ Detectable does not mean free to verify.
+If the person can check every decision at no cost, for example by reading a label,
+accepting becomes checking and the situation lacks the uncertainty that the trust
+definition requires \cite{lee}. In a maze task, explanations reduced over-reliance only
+when the task took effort; on an easy task over-reliance was the same with and without
+explanations \cite{vasconcelos}. Make checking cost time, effort, or knowledge: a
+decision window, information that takes longer to read than the window allows, or
+items the person cannot judge at a glance.
+\item \textbf{The response is an action, not a default.} \Open\ In a
+continue-or-intervene design, doing nothing counts as accepting, so inattention and
+acceptance look the same in the record. Where the task allows, require an explicit
+response for both options (two buttons, or a spoken ``go'' or ``stop'') within a
+decision window, and record an expired window as \texttt{timeout}, which is not a
+reliance decision. If continuing must be the default because the robot is already
+moving, say so in the report, record response times, and treat acceptance as an upper
+bound of deliberate reliance.
+\end{enumerate}
+\paragraph{Setting the decision window.} \Added\ The cited sources give no rule for
+the length of the window, so set it from the pilot. (1)~Run the pilot with a generous
+window, long enough that nearly nobody times out, and record response times (in tab
+\tab{4 Run sessions}, press \textsf{W} when the explanation has ended; the time to the
+response key is stored). (2)~Measure, for a few items, how long it takes to verify the
+robot's decision directly (in the worked example: to find and read the storage
+instruction). (3)~Set the window of the main study so that most pilot decisions fit, for
+example at the 90th percentile of pilot response times (column \field{rt_s} of the
+exported \fn{trials.csv}), and keep it clearly shorter than the time needed to verify. If
+these two conditions cannot both be met, checking is close to free and the task needs
+harder items (condition~4 above). (4)~Report the window, how it was set, and the timeout
+rate per condition.
+\paragraph{Shared space.} \Choice\ The decision can be a physical action in the shared
+workspace (placing, handing over, passing). Distances kept in encounters, such as a
+robot passing a person in an aisle, can be recorded as measures of comfort and perceived
+safety \cite{neggers,haney}; they count as reliance only when a consequence is attached
+to the person's decision. Give questionnaires when the robot is at rest, never during
+movement.
+
+\subsection{Conditions, decision source, and decision trace (R5)}
+\label{sec:trace}
+\textbf{What.} For every condition, record what decides (the decision source), whether
+it logs a trace, and what produces the explanation. \textbf{Why.} The trace is the
+reference for faithfulness; without it, faithfulness is not assessable. \Paper\
+\textbf{How.} List the conditions in tab \tab{1 Plan}. Label conditions by what differs
+between them, for example \texttt{trace\_expl}, \texttt{llm\_expl}, \texttt{no\_expl}.
+
+What to log as the trace depends on the decision source: \Paper
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4cm} L@{}}
+\toprule
+\textbf{Decision source} & \textbf{Trace to log for each decision} \\
+\midrule
+Rule set & Identifier and text of each rule that fired. \\
+Knowledge-based or commonsense reasoner \cite{robocsk,conti} & The premises or relational paths used, with their source (for example the knowledge-base relation). \\
+Scripted or Wizard-of-Oz & The script rule that set the action (``recommend bakery shelf because the product is tagged \emph{bread}''). The script is the trace. \\
+Opaque or LLM-based & Input and output only. No trace: faithfulness is recorded as \emph{not assessable}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\paragraph{Format.} \Added\ Write the trace as short premises separated by semicolons,
+in a form a coder can read without knowing the software, and mark with an asterisk the
+\emph{deciding premise}: the premise or rule without which the decision source would
+have decided differently. Example:
+\fn{*injera RelatedTo bread; bread -> shelf_bakery}. If no premise is marked, coders
+treat all premises as deciding. The trace goes into the item table (one per item), because
+the items are selected by running the decision source on them before the study
+(Section~\ref{sec:r2}).
+
+\paragraph{Separate deciding from explaining.} A language model that only
+\emph{explains} a decision made by a logged source does not remove the trace: its
+explanation is coded against that source's trace like any other. \Paper\ This is the
+design that lets a study compare a faithful with a merely plausible explanation of the
+same decision.
+
+\paragraph{Limit.} Log-match can only be as complete as the trace. It confirms that an
+explanation cites the logged premises, not that the log captures every factor behind
+the decision. \Paper\ If parts of the decision are made outside the logged component
+(for example perception by a neural network before the reasoner), say which part of
+the decision the trace covers.
+
+\subsection{Reliability schedule (R2)}
+\label{sec:r2}
+\textbf{What.} Two or more phases, each a series of trials in which the robot is
+correct at a fixed, known rate, with ratings after each. \Paper\ \textbf{Why.}
+Calibration is judged against a known reliability, not by whether a score is high: a
+single rating is compatible with any degree of calibration; only a change in ratings
+between levels shows whether trust follows reliability. \textbf{How:}
+\begin{itemize}
+\item \emph{Rates.} Choose a high and a clearly lower rate, for example 0.9 and 0.6
+(the example of the paper). Use three or more rates if a slope of ratings against
+reliability is the question. \Choice\ Rates and phase length must give a whole number
+of wrong trials; the design check reports it otherwise.
+\item \emph{Fixed in advance.} Decide before the study which trials are wrong, so that
+every participant in every condition meets the same errors. In an explanation-focused
+comparison this is what holds reliability equal across conditions. Do this by choosing
+items: run the decision source on candidate items before the study and select items so
+that its own decisions are wrong exactly on the scheduled trials. Do not make a
+correct source output a wrong decision by overriding it; the trace would then no
+longer describe what set the action.
+\item \emph{If correctness cannot be fixed} (a decision source that runs live on
+unpredictable input), record the decision that occurred (\emph{The robot decided
+differently than planned} in tab \tab{4 Run sessions}); correctness is then derived from
+the correct decision of the item, and all measures are computed against achieved, not
+target, reliability.
+\item \emph{Order.} Participants meet the rates in different orders, so that recency
+effects do not favor one rate \cite{luebbers}. \Paper\ With two phases, both orders are
+assigned equally often; with three or more, the tool uses a design in which every rate
+follows every other equally often \cite{williams}.
+\item \emph{Position of wrong trials.} \Added\ The tool spreads the wrong trials over the
+phase at random, with the first trial of a phase correct (the phase is experienced before
+its first error), the last trial correct (the end-of-phase rating does not directly
+follow an error), and at most three wrong trials in a row (adjustable in tab
+\tab{1 Plan}).
+\item \emph{Phase length.} Give all phases the same number of trials, so that every
+end-of-phase rating rests on the same amount of experience. \Added\ The number follows
+from Section~\ref{sec:power}.
+\item \emph{What participants are told.} Only that the robot is not always right. Do
+not state the rates, and do not announce that a new phase has a different rate; the
+questionnaire break marks the phase boundary. \Added
+\item \emph{Outcome feedback.} After each decision the participant sees whether the
+robot's decision was correct. \Paper\ Without this the reliability a participant
+experienced differs from the reliability reference.
+\end{itemize}
+\textbf{Recorded:} per trial the robot's decision and whether it was correct
+(\field{robot_correct}, derived from the item's correct decision, never typed), and the
+planned correctness. \textbf{Claim supported:} rating calibration, from the change in
+ratings between phases (Section~\ref{sec:ratingcal}).
+
+\paragraph{Reliability within participants.} \Open\ The paper's requirement speaks of
+ratings in two or more phases, and its protocol varies reliability within each
+participant. This manual follows the protocol. Reliability varied only between groups
+of participants gives a group-level comparison of ratings but no per-participant
+change, and is not what the protocol specifies.
+
+\subsection{Stake (R3)}
+\label{sec:stake}
+\textbf{What.} A consequence for each of the person's decisions that is applied on
+every trial and shown to the person. \Paper\ \textbf{Why.} Reliance means depending on
+the robot when something is at stake; without a consequence, an accept is a click, not
+reliance under vulnerability. \textbf{How:}
+\begin{enumerate}
+\item \emph{Choose the kind} and report it: task outcome or bonus, game points, or
+physical risk. \Paper\ Physical risk is not required by the protocol; it is possible
+with ethical approval, and should then be no larger than the stake needs.
+\item \emph{Define what rejecting means.} After a reject (or intervention) the person
+acts on their own judgment. Decide what that costs (time, effort) and whether their
+own action can be wrong. \Added\ If the person then chooses among fixed options (for
+example the shelves or bins an item can go to), list them in tab \tab{1 Plan} under
+\emph{Options after a reject}. The choice is then recorded with the trial
+(\field{own_choice}), and whether it was right follows from the item's correct decision,
+so it is not ticked by hand. Every item's correct decision should be one of the options;
+the design check warns otherwise.
+\item \emph{Set four scores} in tab \tab{1 Plan}: accept when the robot is right
+($s_{ar}$), accept when it is wrong ($s_{aw}$), reject when the person's own action is
+right ($s_{rr}$), and reject when it is wrong or late ($s_{rw}$). If rejecting always
+gives the same score, enter it twice.
+\item \emph{Check that rejecting is a real option.} \Added\ If one choice always earns
+more, the decision no longer depends on the robot. With $q$ the share of the person's
+own actions that are right, rejecting is worth $s_r = q\,s_{rr} + (1-q)\,s_{rw}$, and
+always accepting earns more than always rejecting when the robot's reliability exceeds
+the break-even value
+\[
+r^{*} = \frac{s_r - s_{aw}}{s_{ar} - s_{aw}} .
+\]
+Choose scores so that $0 < r^{*} < 1$, and preferably so that $r^{*}$ lies between the
+phase rates: accepting is then the better blanket strategy in the high phase and
+rejecting in the lower one, and the two phases ask for different behavior. The tool
+computes $r^{*}$ and the better blanket strategy per phase.
+\item \emph{Apply and show it.} Explain the stake and its scoring in the briefing,
+apply it on every trial, and show the change in score after each decision. \Paper\
+The tool computes the change from the scores of tab \tab{1 Plan} and shows the feedback
+line to read out or display, so that the applied stake cannot drift from the designed
+one.
+\item \emph{Say what the score is worth.} Decide how the running score turns into the
+consequence (an amount per point, or a bonus above a preregistered total) and tell
+participants in the briefing. Pay any bonus as promised.
+\end{enumerate}
+\paragraph{Consequences without points.} \Choice\ The paper requires a consequence that is
+applied and shown, not points. A study can use a task consequence instead, for example a
+misplaced product that the participant must put right before the next item, or time
+lost. In tab \tab{1 Plan}, untick \emph{The consequence is a number of points} and
+describe in words what happens in each case (accept a right or a wrong decision, reject
+with the participant's own action right or wrong, no response); the tool shows the
+matching text after each decision. Confirm there that accepting a wrong decision is worse
+for the participant than the alternative; otherwise nothing is at stake and R3 is not met.
+Without points, the break-even check of step~4 and the agreement with the best blanket
+strategy (Section~\ref{sec:behcal}) cannot be computed; argue in the paper, from the pilot,
+why the consequence mattered to participants. With points, the break-even reliability
+makes the stake checkable before data collection; with a task consequence, this check is
+replaced by the pilot argument.
+\paragraph{Was the stake felt?} A small stake may not be felt at all: in one study
+trust fell after a failure while risk-taking did not change, possibly because the
+incentives were not salient enough \cite{rahimzadagan}. \Added\ Form~4 therefore
+contains one item asking how much gaining or losing mattered. It is a manipulation
+check written for this manual, not a validated scale; the report gives its mean per
+condition. The protocol tests reliance under limited vulnerability, and whether results
+at task-score or game-point stakes transfer to physical risk remains open. \Paper
+
+\textbf{Recorded:} per trial the action (\field{action}: accept, reject, timeout) and the
+change in score (\field{score_change}). \textbf{Claim supported:} that an action is
+reliance under a stake, and with per-trial correctness, behavioral calibration
+(Section~\ref{sec:behcal}).
+
+\subsection{Items and the schedule}
+\label{sec:schedulefile}
+\paragraph{The item table} (tab \tab{3 Materials and schedule}, \emph{Items and
+explanations}) is the ground-truth key. One row per item: the item, its phase, the robot's
+decision, the correct decision, the trace, and the explanation of each explaining
+condition. \field{robot_correct} is derived from robot decision = correct decision. Each
+phase needs exactly its number of trials, of which the planned number are wrong. Leave
+\emph{condition} empty for items that all conditions use (the normal case); fill it only
+for items that differ between conditions, in which case every condition needs its own
+complete set. For many items, download the CSV template, fill it in a spreadsheet, and
+import it. \Added\ Above the table, a checklist states for each phase whether the items match
+the design (for example ``high: 30 of 30 items, 3 of 3 wrong''); wrong items are shaded,
+and the table can be limited to one phase. The buttons of the four parts of the tab show
+their state: \checkmark\ (complete), $\triangle$ (see the checks), \emph{to do}, or
+\emph{not needed} (the understanding questions when no condition explains). A project
+without items shows a short guide to making them.
+
+\paragraph{The schedule.} \emph{Build schedule} produces, from the design, the items,
+and the random seed: the positions of the wrong trials in each phase, the order of the
+items within each phase, and the assignment of participant codes (\texttt{P001},
+\texttt{P002}, \ldots) to a condition and a phase order, in random blocks that contain
+every combination once. Report the seed. Without items, the tool uses placeholders and
+the robot's correctness is set by the schedule alone, which is enough for planning and
+for a Wizard-of-Oz study whose decisions are scripted by the schedule. \emph{Download
+schedule CSV} gives every participant's trial list. \Added\ The part \emph{Schedule} has one main
+button: \emph{Build schedule}, then, once built, a green button on to tab~\tab{4}. It
+shows the wrong trials of each phase as a strip (one cell per trial, the wrong ones
+marked) with their positions, the number of participants started, and the list of
+participant codes on request. The CSV, the blank trial sheet and rebuilding are small links
+under \emph{Files}. If the design changes so that the schedule no longer fits (more
+participants or another phase length), the part is marked \textbf{!}, says so, and
+\emph{Rebuild schedule} becomes the main button.
+
+Give participants their codes in order of arrival (\emph{Next new participant}); the code
+determines condition and phase order, so the experimenter does not choose them. All
+participants meet the same items in the same order within a phase: this keeps the wrong
+trials in the same positions for everyone, at the price that an item and its position
+cannot be separated, and that each item belongs to one reliability level. \Added\ If
+participants are excluded or withdraw, increase the number per condition in tab
+\tab{1 Plan} and rebuild: with the same seed and design, every existing assignment is
+reproduced and new codes are added. If a rebuild would change what an already started
+participant meets, the tool says so and asks first.
+
+\paragraph{Making the robot follow the schedule.} \Added\ The tool decides where the wrong
+trials fall; the robot never decides this itself. The planned errors and the robot's
+behavior agree in one of two ways.
+\begin{itemize}[nosep]
+\item \emph{The decision source errs on chosen items} (for example a commonsense reasoner).
+The errors belong to the items, not to the positions: an item is wrong because the
+source's own decision on it is wrong. Run the source on candidate items before the study,
+keep some it gets wrong, and enter its decisions in the item table. During a session the
+robot handles the items in the schedule's order and errs exactly where the schedule says,
+because it meets a wrong item there. The robot software needs no failure logic and no
+randomness of its own, and its error is genuine.
+\item \emph{The errors are scripted} (Wizard-of-Oz, or a script that sets the decision).
+The script reads the plan from the tool instead of making its own:
+\emph{Download schedule CSV} gives, for every participant and trial, the item, whether the
+robot is to be right (\field{planned_correct}), the decision to make
+(\field{robot_decision}), and the explanation to give. Log the script rule as the trace.
+\end{itemize}
+In both cases the schedule is the only plan, so the data record exactly what the
+participant met. Errors drawn by chance during the session (for example a 10\% chance per
+trial) do not fit the protocol: participants would then meet different numbers of wrong
+decisions, while the reliability phases (R2) and the power simulation assume a fixed
+number per phase (Section~\ref{sec:trouble}).
+
+\subsection{Explanations}
+\label{sec:expl}
+\begin{itemize}
+\item \textbf{Explain on every trial, also when the robot is wrong.} \Paper\
+Why-explanations are most wanted after errors and unforeseen situations
+\cite{wachowiak}, and a wrong trial is where an explanation can change whether the
+person keeps relying on the robot. The explanation comes after the robot's decision
+and before the person's.
+\item \textbf{On a wrong trial, explain the actual decision.} A trace-based
+explanation states the premise or rule that led to the wrong decision. Do not add
+hints that are not in the trace, and do not let the robot apologize or flag doubt
+unless that is logged as part of the decision. \Added
+\item \textbf{Hold everything else equal.} Match timing, modality, length, and
+sentence form across explanation conditions, so that the conditions differ in what
+they are meant to differ in. Wording alone can change ratings while the robot's
+behavior stays the same \cite{fischer2026}. \Added \emph{Compare explanations} (tab \tab{3}) shows each
+condition's explanation of the same decision side by side with its length in words, and
+the design check warns when one condition's explanations are on average at least half
+as long again as another's and at least five words longer. \Added
+\item \textbf{Freeze the explanations before the study.} \Added\ Produce one
+explanation per condition and item in advance (for an LLM condition: generate once,
+with the prompt, model, and date recorded) and present the stored text. Every
+participant in a condition then receives the same explanation of the same decision,
+and each explanation has to be coded once. The tool works this way: the explanation
+shown on a trial is the one in the item table. If explanations are generated live, every
+generated text is a distinct explanation that must be recorded with its own identifier
+and coded individually; this needs your own software.
+\item \textbf{Document transparency.} \Paper\ Record, for each condition, which of
+purpose (what the robot is doing or intends), process (the reasoning behind the
+decision), and performance (expected outcome or uncertainty) its explanations state
+\cite{chenSAT} (column \emph{Transparency content} in tab \tab{1 Plan}; the report
+lists it). The three come from Lee and See's bases of trust \cite{lee}, on which Chen et
+al.'s model builds. For example, ``I am restocking the shelves'' states purpose, ``tempeh is
+usually kept in a refrigerator, so it goes on the cold shelf'' states process, and ``I am
+not certain about this one'' states performance. The worked example documents both
+explaining conditions as purpose and process. If this varies between items, note it per item in the item table. It describes
+what information was available. It is not a requirement and supports no claim about
+understanding or faithfulness.
+\item \textbf{Displays count.} A shown trajectory, target position, or confidence
+value is an explanation and can misrepresent a decision just as words can. \Paper\
+Register what is displayed as the explanation text (Section~\ref{sec:displays}).
+\item \textbf{Identifiers.} Each distinct explanation of one decision has one
+identifier, \emph{condition:item} (for example \fn{trace_expl:injera}); the tool assigns
+it.
+\end{itemize}
+
+\subsection{Understanding probe (R4)}
+\label{sec:probe}
+\textbf{What.} Scored questions that test whether the person can predict what the
+robot will decide or identify why it decided as it did, keyed to what the robot
+actually did. \Paper\ \textbf{Why.} A favorable rating of an explanation shows neither
+that the person understood it nor that their reliance is calibrated; a person can be
+satisfied with an explanation they have not understood \cite{hoffman}.
+\textbf{When.} At the end of each phase. \textbf{How:}
+\begin{itemize}
+\item \emph{Prediction items.} Present a new case the robot has not handled in the
+session and ask what it will decide. The keyed answer is the robot's actual decision
+for that case, obtained by running the decision source on the case before the study
+(in a scripted design: by applying the script rules). Record how the key was obtained.
+\item \emph{Reason items.} Present a decision from the phase just completed and ask
+which reason produced it. The keyed answer is the deciding premise from the trace. A
+reason item asks what drove the robot's decision, not what the explanation said: where
+an explanation was unfaithful, the key is still the trace.
+\item \emph{Options.} Multiple choice with three to five options in a fixed random
+order. Build the wrong options from other decisions or premises the same decision
+source can produce, so that each is plausible.
+\item \emph{Include cases where the robot is wrong.} \Added\ If the robot would decide
+every probe case correctly, a participant can score well by knowing the right answer
+without understanding the robot. Include, in each phase, at least one prediction item
+on a case the robot decides wrongly, and untick \emph{The robot's decision on this case
+is correct}. The report gives accuracy on these items separately.
+\item \emph{Number.} At least three items of each type per phase, with new cases in
+every phase. \Added\ With six four-option items, chance accuracy is 0.25 and a
+participant's score has seven possible values, so probe accuracy is compared between
+conditions, not interpreted per person.
+\item \emph{No-explanation condition.} \Added\ Give the prediction items there as
+well. They measure how much understanding comes from watching the decisions alone, the
+baseline against which explanation conditions are read. Reason items are not
+meaningful without explanations; the tool leaves them out in such a condition. A study in
+which no condition explains skips the probe entirely, as in the paper \Paper; the tool
+then leaves it out.
+\item \emph{No feedback.} Do not tell participants whether their probe answers were
+right; the items of the next phase would no longer be comparable.
+\end{itemize}
+Enter the items in tab \tab{3 Materials and schedule}, \emph{Understanding questions (R4)}. \Added\ A
+table at the top, \emph{What you need}, shows per phase how many questions of each kind
+are there and how many are needed at least: prediction questions on cases the robot
+decides rightly, prediction questions on cases it decides wrongly, and reason questions;
+its \emph{+} buttons add a question of that kind with phase and type filled in. These
+minimums suit understanding as a secondary outcome compared between conditions; if
+understanding is a main claim, use more questions and plan the sample size for it. The design
+check reports a keyed answer that is not among the options. \textbf{Do not} substitute
+ratings of how well the participant feels they understood. \textbf{Claim supported:}
+understanding, as probe accuracy against the robot's decisions and logged reasons. It
+supports no claim about faithfulness or calibration.
+
+\subsection{Ratings: trustworthiness, reliability estimate, satisfaction}
+\label{sec:instruments}
+\paragraph{Perceived trustworthiness: MDMTv2.} \Paper\ The Multi-Dimensional Measure of
+Trust, version 2 \cite{ullman}, has 20 items in five subscales of four
+(Table~\ref{tab:mdmt}), rated from 0 (not at all) to 7 (very), with a ``Does Not Fit''
+option that is treated as missing.
+\begin{itemize}
+\item \emph{Analyzed score.} Performance Trust, the average of the Reliable and
+Competent subscale means. A subscale score is the mean of its valid items; compute a
+factor score only if at least two of its subscales have valid scores \cite{ullman}.
+The moral items are not used for any protocol claim, because they are not expected to
+follow reliability.
+\item \emph{Repeated administration.} Rating the same 20 words after every phase
+invites participants to repeat their earlier answers. Two shorter forms of ten items,
+two from each subscale, are therefore alternated: form A at baseline, then B, A,
+\ldots\ at the end of successive phases. Because phase order is counterbalanced, each
+reliability level is rated on each form equally often. Table~\ref{tab:mdmt} gives the
+split preset in the tool and printed as Forms~2A and~2B. It is an example. Any split
+with two items per subscale and form is equally usable, the instrument's authors also
+distribute parallel forms of their own, and giving all 20 items every time is also valid
+\cite{ullman}. Report which items each form contained.
+\item \emph{Conditions of use.} The MDMT is free for research; its authors ask users
+to notify them \cite{ullman}.
+\end{itemize}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Factor} & \textbf{Subscale} & \textbf{Items} & \textbf{Form A} & \textbf{Form B} \\
+\midrule
+Performance & Reliable & reliable, predictable, dependable, consistent & reliable, predictable & dependable, consistent \\
+Performance & Competent & competent, skilled, capable, meticulous & competent, skilled & capable, meticulous \\
+Moral & Ethical & ethical, principled, moral, has integrity & ethical, principled & moral, has integrity \\
+Moral & Sincere & truthful, genuine, sincere, frank & truthful, genuine & sincere, frank \\
+Moral & Benevolent & benevolent, kind, considerate, has goodwill & benevolent, kind & considerate, has goodwill \\
+\bottomrule
+\end{tabular}
+\caption{MDMTv2 items \cite{ullman} and the example split into two forms of ten used by
+this package. Any split with two items per subscale and form can be used instead.}
+\label{tab:mdmt}
+\end{table}
+\Choice\ The paper analyzes only the performance subscales. The MDMT manual allows
+giving a subset of dimensions, so a study may give only the performance items of each
+form. This package's forms keep all five subscales; report which you did.
+
+\paragraph{Reliability estimate.} \Paper\ At the end of each phase, ask how many of
+the robot's decisions in that phase were correct (Form~3, Part~A, which states the
+number of decisions). People misjudge a robot's success rate \cite{stower}. Unlike a
+trust rating, the estimate has the same unit as its reference and can be judged within
+a single phase; it also serves as a manipulation check on whether the difference in
+reliability was noticed.
+
+\paragraph{Explanation satisfaction (coherence).} \Paper\ The Explanation Satisfaction
+Scale \cite{hoffman}, with ``the robot'' in place of the bracketed system name, at the
+end of each phase in which the robot explained:
+\begin{enumerate}[itemsep=0pt]
+\item From the explanation, I know how the robot works.
+\item This explanation of how the robot works is satisfying.
+\item This explanation of how the robot works has sufficient detail.
+\item This explanation of how the robot works seems complete.
+\item This explanation of how the robot works tells me how to use it.
+\item This explanation of how the robot works is useful to my goals.
+\item This explanation of the robot shows me how accurate the robot is.
+\end{enumerate}
+Response options: I agree strongly, I agree somewhat, I'm neutral about it, I disagree
+somewhat, I disagree strongly; coded 5 to 1; the mean is reported. Satisfaction is
+perceived quality only. It does not meet R4, and judging how convincing an explanation
+is does not evaluate whether it is faithful \cite{nauta}.
+
+\paragraph{Perceived transparency.} \Choice\ If perceived transparency is a research
+question, a scale such as TOROS \cite{angelopoulos} can be added at the end of each
+phase (on paper; the tool does not record it). It is not required by R1 to R6.
+
+\subsection{Number of trials and participants}
+\label{sec:power}
+Section~\ref{sec:whypower} explains why both numbers matter. This section gives the
+procedure behind tab \tab{2 Sample size}. \Paper
+
+\paragraph{What $k$ counts.} The paper defines $k$ as the number of wrong trials in a
+phase. The tool's main test pools the wrong trials of all phases, with the phase in the
+model, so its power simulation and table use the total per participant, and show the
+per-phase counts next to it: with phases of 30 trials at 0.9 and 0.6, $k = 3 + 12 = 15$.
+\Added\ The per-phase counts matter for any per-phase result (a phase with 3 wrong trials
+gives a coarse per-phase rate); the total sets the power of the main test. $k$ counts
+the robot's errors, not the participant's. $N$ is the number of participants per
+condition.
+
+\paragraph{If under-reliance is the main comparison.} The paper notes that $k$ then
+counts correct trials, on which under-reliance is observed. The tool's main test and power
+simulation cover over-reliance only. A study whose main comparison is under-reliance fits
+the same model to the scored right trials (\fn{trials.csv}, \field{robot_correct} = 1,
+outcome reject) in other software and computes its power there. \Open
+
+\paragraph{Why trials and participants trade off.} The variation in a participant's
+measured over-reliance has two parts: real differences between participants, $\sigma_b$,
+and trial-to-trial noise, which shrinks with $k$ \cite{baker}:
+$\sigma_{\text{measured}} = \sqrt{\sigma_b^2 + p(1-p)/k}$ for an underlying rate $p$.
+More trials reduce only the second part; once it is small compared with the first,
+adding participants raises power more than adding trials \cite{baker,millerj}. For an
+accept-or-reject decision $p(1-p)$ is large, so the number of trials matters, and
+participants are costly when every session needs a physical robot \cite{leichtmann}. No
+combination is best for all studies \cite{millerj}.
+
+\paragraph{Scope of tab \tab{2}.} \Added\ The tab plans the sample size for the
+protocol's main test: over-reliance compared between two conditions. It says so at the
+top, and it recognizes two designs the paper allows for which this calculation does not
+apply: studies in which participants do not act on the robot's decisions (observer
+studies, which can still support claims about ratings, understanding and faithfulness),
+and studies with a single condition (calibration alone, across the reliability phases).
+For these the tab explains why, and the tool's next steps do not wait for it; plan the
+sample size for the measure the study relies on separately. The same holds for a main
+comparison of under-reliance, of a rating, or of conditions within the same
+participants. With more than two conditions, the tab gives both counts: the
+participants in the main comparison and in all conditions (``60 in the comparison, 90 in
+all'').
+
+\paragraph{The layout of tab \tab{2}.} \Added\ The tab has four parts, simple settings
+first: (1) \emph{Your design}, a summary of the design set in tab \tab{1 Plan} with its totals;
+(2) \emph{How do your participants behave?}, from a pilot or from assumptions; (3) \emph{What
+do you want to know?}, what the study can detect or how many participants it needs; and
+(4) the \emph{Result}, with the main answer first. The model, the estimates, the simulation
+settings and the full table of combinations are under \emph{Advanced}. Every statement
+about the participants carries its source: \emph{from your pilot}, \emph{your assumption},
+or \emph{tool default}.
+
+\paragraph{Part 1: the design.} \Added\ The tool restates the main comparison, the
+participants per condition and in total, the phases, the trials and wrong decisions per
+participant, the session duration, and the totals of trials and wrong decisions. It also
+states which observations are independent: the participants. A participant's trials are
+repeated measurements of the same person, and the model treats them so (a random
+intercept per participant); 30 participants with 15 wrong decisions each are not 450
+independent observations. The design itself is changed in tab \tab{1}.
+
+\paragraph{Part 2: the pilot.} Run the full session procedure with a small number of
+participants who are not part of the main sample (Section~\ref{sec:pilot}), in the
+condition the others are compared with (the reference condition). In part~2 of tab
+\tab{2 Sample size}, which says how to run the pilot (with the robot and the items of tab
+\tab{3}, recording decisions on the trial sheet, Form~6), enter each pilot participant's wrong decisions seen and accepted, one
+line per participant (\texttt{15, 6}; a participant ID in front is allowed); a spreadsheet
+can be pasted or loaded as a CSV file, and a header line is skipped. The tool checks each
+line (whole numbers, accepted not more than seen, no ID twice). \emph{Estimate from these
+counts} fits a random-intercept logistic model to them (the same model as the main test,
+without the condition term). It reports, in plain language, two things. The \emph{typical
+rate}: how often a typical participant accepts the robot's wrong decisions, with a 95\%
+interval. And \emph{how much participants differ}: the between-participant standard
+deviation on the log-odds scale, restated as the range in which about two in three
+participants lie (``about two in three accept between 23\% and 70\% of them''). \Added\ A
+small pilot estimates this spread imprecisely, so the tool also gives its 95\%
+profile-likelihood interval, restated the same way (``plausible: from \ldots{} to
+\ldots''). Explanations, such as why about 12 pilot participants is only a guideline, are
+behind the \emph{?} next to each statement. The standard deviation itself, its units, and the share of the variation that
+lies between participants (the intraclass correlation on the latent scale) are under
+\emph{Advanced}.
+
+\Added\ The calculation uses two values for how much participants differ: the pilot's
+estimate and a \emph{cautious value}, the upper limit of a one-sided 80\% confidence
+interval for the pilot's standard deviation, rounded up to 0.1 and at least 0.5 (a tool
+default). A small pilot underestimates the spread more often than it overestimates it, and
+a study sized on the estimate alone then often has less power than planned. Browne showed
+for continuous outcomes that sizing a study on the $100(1-\gamma)\%$ upper confidence limit
+of the pilot's standard deviation reaches the planned power in at least $100(1-\gamma)\%$
+of studies, and recommended 80\% \cite{browne}; the tool applies the same idea to the
+between-participant standard deviation. Plan with the cautious value; the result also
+shows the pilot's estimate. In the worked example, the pilot's standard deviation is 1.03
+(95\% interval 0.56 to 1.85) and the cautious value is 1.4.
+
+\Added\ As for the size of the pilot, a common rule of thumb is about 12 participants
+per group \cite{julious}, justified among other things by the precision of the estimated
+variance. It was set for clinical trials with a continuous outcome, so it is a practical
+guideline here, not a requirement and not a guarantee of a precise estimate. The intervals
+show how precise a given pilot is: a smaller pilot gives wider intervals and a larger
+cautious value. The main project offers no estimate from its own trials: estimating the
+sample size from the main study's data would make the planning depend on the results. Do
+not take these values from another laboratory's study: variance estimates do not transfer
+well across set-ups, tasks, and samples \cite{baker}. Do not base the planned difference on
+published effect sizes either; they tend to be inflated \cite{brysbaert,leichtmann}.
+
+\paragraph{What the pilot messages mean.} \Added\ The tool checks every pilot before using it.
+Table~\ref{tab:pilotmsg} lists the checks in the order they are applied. A pilot that fails
+one of the first six is not used for the sample size: part~2 explains why and what to do,
+and \emph{Run simulation} gives the same explanation instead of a result. The other checks
+add a caution but let the calculation run. \Added\ Part~2 shows the pilot in short: the numbers of
+participants, wrong decisions and accepted ones; the typical rate and how much people
+differ, with their ranges in gray; and one combined caution with the most useful fix (for
+example ``Rough pilot: about 5 wrong decisions per person (the study plans 15),
+participants differ a lot, and the typical rate is uncertain. \ldots\ A pilot with the full
+session (15 wrong decisions each) gives a sharper estimate. Decide the pilot size before
+you run it, and use the result you get.''). A pilot is not repeated until its numbers look
+right: a small or short pilot only makes the plan more cautious. The individual notes of
+Table~\ref{tab:pilotmsg} are under \emph{Details}. Above the counts, the tool states how
+many wrong decisions each participant meets in the design (for example 15, so a full
+pilot session gives lines like 15, 6). A step that is done turns green with \checkmark, the
+next action is the highlighted button, and a green line in the step says what comes next
+(run the simulation, or choose the plan); once a plan is chosen, a green button leads to
+the schedule in tab~\tab{3}. Estimating
+from a pilot project file is a small link, since most users type the counts.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{5.2cm} L@{}}
+\toprule
+\textbf{When the pilot has} & \textbf{The tool says} \\
+\midrule
+fewer than 3 participants & it cannot show how much people differ; run at least 3 (not used) \\
+fewer than 3 wrong decisions per person on average & too few to measure how often a person accepts them (not used) \\
+almost no accepted wrong decisions (at most 2, or 3\%), or two thirds of the people accepted none and under 10\% in all & the errors may be too easy to spot; there would be little over-reliance to change (not used) \\
+almost all wrong decisions accepted (the mirror image) & check that errors can be noticed, that rejecting is allowed and can pay off (not used) \\
+people split into ``accept all'' and ``accept none'' (standard deviation 8 or more) & check whether some participants misunderstood the task (not used) \\
+counts the model cannot be fitted to & check the counts (not used) \\
+a typical rate whose 95\% range is wider than 60 points & the rate is known only roughly; if the true rate is nearer 50\%, more participants are needed \\
+fewer than 6 participants & the estimates are rough \\
+fewer than 8 wrong decisions per person on average & each person's share is coarse \\
+a standard deviation above 2 & participants differ unusually much; only large differences can be detected \\
+a cautious value above 3 & the pilot cannot pin down the spread; the result will be very cautious \\
+a standard deviation below 0.2 & small pilots often show less difference than there is (a note, not a warning) \\
+\bottomrule
+\end{tabularx}
+\caption{Checks of the pilot in tab \tab{2}, in the order they are applied. ``Not used'': the sample size is not calculated from this pilot.}
+\label{tab:pilotmsg}
+\end{table}
+
+\paragraph{Part 2 without a pilot.} \Added\ Choose \emph{No pilot yet: use assumptions},
+give the typical share of wrong decisions accepted (in percent, 1 to 99; below 5 or above 95
+the tool warns that little over-reliance is left to change), and choose how much
+participants differ: a little, moderately, or a lot (standard deviations 0.5, 1.0, and 1.5
+on the log-odds scale \cite{baker}); the tool shows each choice as a range of percentages.
+The cautious value is the next level up (1.0, 1.5, 2.0). The tool marks these values as
+assumptions, and the paragraph \emph{Why this sample size?} states that the sample size
+rests on them. Run a pilot when possible.
+
+\emph{Check for practice effects in the pilot.} \Added\ The size of an effect can change
+over a session, and this changes whether extra trials or extra participants raise power
+more \cite{millerj}. Over-reliance can change in the same way, for example falling as
+participants learn that the robot makes mistakes. Compute results on the pilot project
+(tab \tab{6 Results}) and read the line \emph{Change over the phase} (card \emph{Did the
+study run as designed?}, under \emph{Details}). If over-reliance
+changes clearly between the first and the second half of the phases, more trials per
+phase add less than the simulation assumes, and adding participants is the safer choice;
+state the observed pattern in the preregistration.
+
+\paragraph{Why power needs a size.} \Added\ ``80\% power at a significance level of
+0.05'' does not by itself give a number of participants. Power is always the probability
+of detecting a difference of a given size: a large difference in over-reliance is found
+with few participants, a small one needs many. A size therefore has to be fixed, and it
+is a choice made before the study, not a result. There are two ways to fix it. In the
+first, the researcher states what the study can afford (participants and session length)
+and the simulation gives the smallest difference that design detects with the target
+power; this number is reported. This is the protocol's way \Paper. In the second, the
+researcher states how small a difference would still matter for the research question
+and the simulation gives the participants needed; this requires a justification of that
+difference. Neither needs data from the main study. The difference is in percentage
+points of over-reliance, not a relative change: if participants in condition A accept
+45\% of the robot's wrong decisions, a difference of 25 points means that those in
+condition B accept 70\% or 20\%; a fall from 45\% to 30\% is 15 points (a relative change of
+33\%).
+
+\paragraph{Direction of the difference.} \Added\ The main test is two-sided: condition B
+may show more or less over-reliance than condition A. The simulation sets condition B's
+rate toward 50\% (from 45\%, B at 70\%; from 80\%, B at 55\%). This is the harder
+direction to detect, because rates near 50\% vary most, so a design that detects a
+difference this way also detects it in the other direction, and the result can be
+reported as a difference ``in either direction''. It also means that a low pilot rate does
+not limit the differences that can be tested: from 7\%, a difference of 20 points is 7\%
+against 27\%, while a drop of 20 points is impossible.
+
+\paragraph{Part 3: what do you want to know?} \Added\ Choose one of two questions. For
+\emph{What can my study detect?} (the default), give the least and the most participants
+per condition that can realistically be recruited. For \emph{How many participants do I
+need?}, give the smallest difference that matters, in percentage points. In both, give the
+longest acceptable session, briefing and questionnaires included: the tool picks the
+longest phases that fit (more wrong trials make each participant's over-reliance more
+precise) and states the phase length, the wrong decisions per participant, and the session
+duration. The power and the significance level come from tab \tab{1}; the test is
+two-sided. The tool simulates 200 studies per combination. To use another number (20 to 2000), tick
+\emph{Set the number of simulated studies} and enter it. More studies make the estimated
+power more precise, and the run takes longer in proportion: a power near 80\% is known to
+within about 6 percentage points with 200, 3.5 with 500, 2.5 with 1000 and 2 with 2000
+(four times as many studies halve the range). 200 is enough to explore; for the plan that
+is reported, 500 or more is advisable, especially when the chosen design is close to the
+target power. \Added
+
+\paragraph{How the simulation works.} For every combination, the tool creates many
+artificial studies with exactly the planned design and analyzes each with the model of the
+main test (Section~\ref{sec:models}); simulating power in this way follows Brysbaert and
+Stevens \cite{brysbaert}. \Added\ In each simulated study, every participant has a personal
+tendency to accept drawn from the between-participant distribution, meets the planned
+number of wrong decisions in each phase (for example 3 and 12), with phase orders
+alternating within each condition, and accepts each wrong decision with the probability
+that the participant's tendency and condition give. The study is then analyzed with
+accept $\sim$ condition + phase + phase position + (1 $|$ participant), the main test's
+model, and counts as detecting the difference if the likelihood-ratio test of the
+condition term is significant. A study whose model cannot be fitted counts as not
+detecting the difference and is counted; if more than 5\% of the studies of a combination
+fail, the tool gives no recommendation and says why. Each power has a 95\% Monte Carlo
+interval: with 200 simulated studies a power of 80\% is known to within about $\pm 6$
+percentage points, with 500 within about $\pm 3.5$.
+
+\Added\ Part~3 does not simulate every combination; it searches. For \emph{What can my study
+detect?}, it tries differences from 5 points upward, in steps of 5, for each number of
+participants and each value of how much participants differ, and stops at the first that
+reaches the target power. For \emph{How many participants do I need?}, it first simulates
+the largest number (120 per condition); if that falls short, no number up to 120 suffices.
+Otherwise it halves the range of candidate numbers (even numbers up to 40, then steps of 4)
+until it finds the smallest that reaches the target power, about seven simulations per value
+instead of 39. Because power rises with the number of participants and with the difference,
+the search gives the same answer as trying everything, apart from simulation noise. With
+200 simulated studies, either question takes one to three minutes in the worked example.
+
+\paragraph{Checks of the simulation.} \Added\ The tool comes with benchmark tests
+(\fn{dev/test_stats.py}) that compare the simulation with known answers. With no real
+difference between conditions, the test is significant in about 5\% of simulated studies,
+as it should be (5.0\% and 5.7\% in 600 studies with standard deviations 1.0 and 3.0). With
+no differences between participants, the model reduces to comparing two proportions, and
+the simulated power agrees with the textbook formula (0.85 against 0.85, and 0.95 against
+0.96). Power rises with participants and with the size of the difference and falls as
+participants differ more. The pilot estimate recovers known values from a large simulated
+pilot, and its 95\% interval contained the true standard deviation in 55 of 60 simulated
+pilots of 12 participants. The browser and desktop versions agree within simulation error.
+These checks do not replace a review of the model by a statistician; the paragraph
+\emph{Why this sample size?} gives a reviewer what to check.
+
+\paragraph{Part 4: the result.} \Added\ The main answer comes first, in one sentence: for
+example, ``With 30 participants per condition (90 in total) and sessions of about 58
+minutes, your study detects a difference of 30 percentage points or more in either
+direction (for example 45\% against 75\% of wrong decisions accepted) with 80\%
+power, even if participants differ as much as the cautious value.'' A table follows with
+one row per value of how much participants differ (the cautious value first) and one
+column per number of participants, each cell with the smallest difference and its power
+(``30 points (power 0.91)''); the Monte Carlo interval of each power is under
+\emph{Advanced}, to keep the result short. In
+the worked example, with sessions of at most 60 minutes the tool chooses phases of 30
+trials (15 wrong decisions per participant, about 58 minutes); with the cautious standard
+deviation, 12 participants per condition detect a difference of 40 points or more and 30
+participants one of 30 points or more, in either direction (with the pilot's estimate,
+35 and 25 points; 500 simulated studies). With the pilot's estimate, 30 participants
+reach a power of 0.79 for 20 points, just below 80\%: such cells are why each power is
+shown with its interval, and why 500 or more simulated studies are advisable for the plan
+that is reported. Below the table: what the least number of
+participants detects, a sentence to report, and \emph{Use this plan}, which sets the number
+of participants (the most) and the phase length in tab \tab{1 Plan}. Step~4 then says
+what changed in tab~\tab{1}, if anything (if the phase length changed, check the item
+counts), and a green button leads on: \emph{Complete: open the schedule (tab~3)} when the
+schedule has to be built or rebuilt, otherwise \emph{Complete: go to Run sessions (tab~4)}.
+
+\paragraph{Why this sample size?} \Added\ After \emph{Use this plan}, the tool writes a
+short paragraph for the methods section or the preregistration, built from the values in
+the project. It leads with what the chosen number of participants detects with the target
+power, under the pilot's (or the assumed) variation between participants and under the
+cautious value; then gives the wrong decisions per participant and the phases, where the
+participant values come from (pilot or assumptions) and why a cautious value is used, how
+power was estimated (number of simulated studies, model and test), and the main
+simplification (items assumed not to differ). Below it, \emph{Technical details} lists
+what a statistician may want to check: the simulated power of each claim with its 95\%
+simulation interval, the pilot's SD with its confidence interval, the wrong decisions per
+phase and the session length, the direction in which the difference was placed, the seed,
+the share of simulated studies in which the model could be fitted, and what the simulation
+leaves out. The paragraph is collapsed under the result and can be copied; paragraph and
+details are also printed in the report (tab \tab{6}). If the design in tab \tab{1}, the
+participant values, or the simulation change after the plan was chosen, the paragraph no
+longer describes the current plan; the tab and the report then say so, and
+\emph{Use this plan} writes it again. A paragraph written by an earlier version is
+rewritten in the new form when the project is opened, if it still matches the project.
+
+\paragraph{When nothing is detected.} \Added\ If a number of participants detects no
+difference up to 50 points, the tool says so and explains why (\emph{Why, and what you
+can do}). It still offers the largest number of participants given as a plan,
+\emph{Use \ldots\ per condition anyway}, next to buttons for the two remedies
+(\emph{How many participants do I need?} and \emph{Allow longer sessions}). A plan used
+this way is recorded honestly: \emph{Why this sample size?} states what it detects under
+each assumption and that it does not reach the target power under every one. The
+usual reason is a pilot in which participants differ a lot: a between-participant standard
+deviation above about 2, while pilots typically give 0.5 to 1.5. Some pilot participants
+then accept almost none of the robot's wrong decisions and others almost all, and such
+differences between people hide the effect of the explanation. Check the pilot counts
+first: a few extreme people in a small pilot can inflate the estimate, and a larger pilot
+estimates it better. If the differences are real, the remedies are more participants,
+longer sessions, or accepting that only large differences can be detected; \emph{How many
+participants do I need?} shows what a given difference would take. The tool does not
+lower the standard deviation: if people really differ this much, that is worth knowing
+before the study. Part~2 warns when the pilot's standard deviation is this large.
+
+\paragraph{Recruiting in blocks.} \Added\ The schedule assigns codes in blocks of 6 (two
+per condition in both phase orders), so stopping after any multiple of 6 keeps the design
+balanced, and raising the number of participants later leaves every earlier code
+unchanged. A study can therefore recruit between the least and the most number of
+participants. The rule is that the stopping point is set by date or resources, never by
+the results: the main test is run once, after recruitment ends. Testing after each block
+and stopping at the first significant result raises the false-positive rate well above the
+significance level. Preregister the rule, for example: ``We recruit in blocks of 6, at
+least 36 and at most 90 participants, until [date] or the maximum; the main test is run
+once after recruitment ends.'' If fewer participants than planned take part, the study is
+still valid but detects only larger differences: enter the achieved number as the least
+number, run the simulation again, and report the planned and the achieved numbers and what
+the achieved number detects.
+
+\paragraph{Advanced: all combinations.} Under \emph{Advanced}, the full table behind part~4
+can be computed for researchers who want to compare designs themselves. The typical rate
+and the standard deviations describe the participants and are filled in by part~2. The
+candidate values of $k$ and $N$ and the possible differences are the designs to compare,
+chosen by the researcher; the defaults are a reasonable start. The true difference between
+conditions is not known in advance, so power is computed for several \cite{baker}. The
+grid of the worked example (150 combinations, 500 each) takes about 25 minutes in the
+browser version.
+
+The tool shows, for each combination of standard deviation, $k$, and $N$, the smallest
+difference it detects with the target power, with the phase length and session duration
+that $k$ implies. Read the table as a menu: each design can reliably find differences of at
+least the listed size and is likely to miss smaller ones. More trials make sessions longer,
+and practice and fatigue limit how much additional trials help \cite{baker}. \emph{Use the
+selected design} sets the number of participants and the phase length in tab \tab{1 Plan}.
+\Added\ Usually several designs are reasonable, and the tool narrows them down. It shows
+the rows for the cautious standard deviation and marks a design as \emph{efficient} when no
+other design detects at least as small a difference with no more participants and no
+longer phases, while being better in one of these; the other designs are
+\emph{dominated}, since another design is as good for less, and are shown in gray. Each
+row also gives the \emph{lab hours}, the participants in all conditions times the session
+length. With an optional target, the smallest difference the study must detect, the tool
+marks the efficient design that detects it with the fewest lab hours. In the worked
+example's simulation, with a target of 30 points, this is $k = 10$ and $N = 30$ (phases of
+20 trials, about 75 lab hours with three conditions); a target of 25 points needs $k = 10$
+and $N = 40$ (about 99 lab hours). The example itself uses $k = 15$ and $N = 30$ (phases of
+30 trials, about 87 lab hours): it detects the same 30 points with the cautious standard
+deviation and gives 3 rather than 2 wrong trials in the high-reliability phase. Which is
+better depends on what costs more in the study, participants or session time, and on the
+per-phase results. Neighboring rows can differ by one 5-point step through simulation
+noise alone, so the final choice is made with 500 simulated studies.
+
+\paragraph{From $k$ to trials per phase.} A phase of $L$ trials at reliability $r$ has
+$L(1-r)$ wrong trials, so with equal phase lengths $L = k / \sum_j (1-r_j)$, rounded up to
+whole numbers of wrong trials; the tool does this, and simulates the wrong trials each
+phase actually has. When rounding up gives more wrong trials than the requested $k$, the
+table shows the actual $k$ with the requested one beside it (for example ``12 (simulated
+with 10)''). If the inputs, the significance level, or the target power change after a
+simulation, the tab says so; run it again before choosing. A phase with very few wrong
+trials (3 of 30 at $r = 0.9$) gives a coarse per-phase rate, which is why the main test
+pools the wrong trials of all phases, with the phase in the model.
+
+\paragraph{Preregister and report.} The paragraph \emph{Why this sample size?} covers what
+is needed: the pilot values and their source, the significance level and target power, the
+number of simulated studies, the chosen $k$ and $N$, the phase length, and the smallest
+detectable difference of the chosen design. \Paper\ \Added\ If participants are recruited
+in blocks, also the least and the most number of participants and the stopping rule (see
+\emph{Recruiting in blocks} above).
+
+\paragraph{Simplifications to state.} \Added\ The simulation assumes no effect of phase or
+phase position (the model estimates them, but the simulated data have none), so it assumes
+the difference is the same in every phase; it assumes trials are independent given the
+participant, while participants can learn or tire \cite{baker,millerj}; it has no random
+effect for items, so if items differ in how often their errors are caught, or if the
+explanations of some items favor one condition, the computed power is optimistic
+\cite{brysbaert,judd}; and it assumes no trials are lost to timeouts. Item variation is not
+modeled because a pilot in one condition cannot estimate it; state this as a limitation.
+The simulation sizes the study for the main comparison only. The other measures are
+secondary and are reported with intervals, not with a power claim.
+
+\subsection{Questions and answers about sample size}
+\label{sec:powerfaq}
+\Added\ The same questions and answers are in tab \tab{2 Sample size}, under
+\emph{Questions and answers about sample size}.
+
+\paragraph{Why is ``80\% power at significance 0.05'' not enough?} Power is always the
+chance of detecting a difference of a given size. A large difference (for example 80\%
+against 20\% of wrong decisions accepted) is found with few participants; a small one (45\%
+against 42\%) needs hundreds. The number of participants follows only once a size is fixed.
+
+\paragraph{How can I fix a size before I have results?} The size is a choice, not a
+result. Either decide what the study can afford and report the smallest difference that
+design detects (the protocol's way), or decide how small a difference would still matter
+and compute the participants needed. Neither needs data from the main study.
+
+\paragraph{What does a difference of 25 points mean?} Over-reliance is the share of the
+robot's wrong decisions a participant accepts. If participants in condition A accept 45\%
+of them, a difference of 25 points means those in condition B accept 20\% (or 70\%). The
+pilot gives the 45\%.
+
+\paragraph{Why a simulation?} The main test is a mixed logistic model with several wrong
+trials per participant and participants who differ, and no simple formula gives its power.
+The tool creates many artificial studies from the pilot's values, analyzes each exactly as
+the real study will be analyzed, and counts how often the difference is found; that share
+is the power \cite{brysbaert}.
+
+\paragraph{What does the pilot give, and what do I choose?} The pilot gives what cannot be
+chosen: how often people typically accept the robot's wrong decisions and how much they
+differ in this. The researcher chooses the significance level and power (conventions, set
+in tab \tab{1 Plan}), and either the participants and session length the study can afford
+or the difference that matters.
+
+\paragraph{Why does the tool use two values for how much participants differ?} A small
+pilot estimates this spread only roughly and more often too low than too high, so a study
+sized on the estimate alone often has less power than planned. The tool also uses a
+cautious value, the upper limit of a one-sided 80\% confidence interval for the pilot's
+spread \cite{browne}. Plan with the cautious value.
+
+\paragraph{Do I need exactly 12 pilot participants?} No. About 12 is a practical guideline
+from clinical trials \cite{julious}, not a requirement and not a guarantee of a precise
+estimate. The tool shows how precise a pilot is; a smaller pilot gives wider ranges and a
+larger cautious value, so the plan stays on the safe side.
+
+\paragraph{What if I end up with fewer participants than planned?} The study remains valid
+but becomes less sensitive: it detects only larger differences. A significant result still
+holds; a non-significant one cannot be read as ``no effect'', only as ``no difference of the
+detectable size''. Report the planned and achieved numbers and what the achieved number
+detects.
+
+\paragraph{Can I recruit in batches and add participants later?} Yes, in blocks of 6, with
+the stopping point set by date or resources and the main test run once after recruitment
+ends (see \emph{Recruiting in blocks} in Section~\ref{sec:power}).
+
+\paragraph{Why does the tool say no difference reaches 80\% power?} Usually because the
+pilot participants differ a lot (a standard deviation above about 2): some accept almost
+none of the robot's wrong decisions, others almost all. Check the pilot counts; if the
+differences are real, use more participants or longer sessions, or accept that only large
+differences can be detected (see \emph{When nothing is detected} in
+Section~\ref{sec:power}).
+
+\paragraph{Is a small study useless?} No. It has less power, not less validity. Report the
+estimated difference with its confidence interval and the smallest difference the study
+could detect, so readers know which effects it could have missed. A significant result
+from a small study tends to overestimate the size of the effect.
+
+\subsection{Exclusions, preregistration, and ethics}
+\label{sec:prereg}
+\paragraph{Exclusion criteria.} \Added\ Fix them before data collection and apply them
+without looking at the outcome measures. Typical criteria: a failed comprehension
+check after one repetition (Section~\ref{sec:practice}); a technical failure that
+changed what the participant saw in more than a set share of trials; a set maximum
+share of timeouts. Decide in advance how stated suspicion (that errors were planned or
+that the robot was remotely controlled) is handled; the common choice is to keep these
+participants and report results with and without them. Record every exclusion with its
+reason in the last step of the session; the report lists exclusions and gives the main
+test both without and with the excluded participants, as a sensitivity analysis
+\cite{leichtmann}.
+
+\paragraph{Preregistration.} The paper asks that the chosen $k$ and $N$ are
+preregistered. \Paper\ Preregister, in addition, the construct statement, the
+conditions and comparison type, the reliability schedule and seed, the stake and its
+scores, the main comparison and its model, the exclusion criteria, and the log-match
+codebook with the number of coders. \Added\ Defining the analysis before seeing the
+outcomes is what separates testing a prediction from describing a pattern found
+afterwards \cite{nosek}. The project file, saved after the schedule is built and before
+the first participant, contains all of this except the codebook and can be attached as
+it is.
+
+\paragraph{Ethics.} Obtain ethical approval. Planned errors and Wizard-of-Oz control
+are forms of withholding information: debrief participants that errors were planned
+and, where it applies, that a person or a script controlled the robot. \Added\ Report the
+wizard's role and constraints \cite{riek}. Pay bonuses as promised. Physical risk as a
+stake needs ethical approval (Section~\ref{sec:stake}). The project file holds participant codes and the
+answers of Form~4, not names; keep the key between codes and names separately, as the
+approval requires.
+
+%% ==================================================================
+\section{Prepare}
+\label{sec:prepare}
+
+\subsection{Pilot}
+\label{sec:pilot}
+Run the complete session with a few participants outside the main sample. \Paper\ The
+paper uses the pilot for the two values the power simulation needs
+(Section~\ref{sec:power}).
+
+\paragraph{In the tool.} \Added\ (1)~Run the pilot sessions with people outside the main
+sample, in condition A of the main comparison (the reference condition), in whatever form
+is practical: in the tool on a spare copy of the project file (save the main project under
+a new name first, so the main file holds no pilot data), on paper with printed trial
+sheets, or with a quick set-up. (2)~For each pilot participant, count the robot's wrong
+decisions the person answered and how many of them the person accepted. (3)~In step~1 of
+tab \tab{2 Sample size} of the main project, type one line per participant,
+\texttt{seen, accepted}, and press \emph{Estimate from these counts}. These two counts per
+person are all the estimate uses. A pilot recorded in the tool, including a pilot project
+made with an earlier version, can instead be read with \emph{Estimate from a pilot project
+file}, which uses the file's trials in condition A of the main comparison (or all its
+trials if it has none there, and says so).
+
+Use the same sessions to check the following; if the pilot ran in the tool, most of these
+come from the report of tab \tab{6 Results} computed on the spare copy. \Added
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.3cm} L@{}}
+\toprule
+\textbf{Check} & \textbf{What to look for, and what to change} \\
+\midrule
+Wrong decisions are detectable, and not for free & Over-reliance is neither near 100\% (nobody can tell: add cues or easier items) nor near 0\% (everybody can tell at once: shorten the window or use harder items). \\
+Rejecting is used & Some right decisions are rejected and some wrong ones accepted. If nobody ever rejects, check the scores (Section~\ref{sec:stake}) and the instructions. \\
+The stake is felt & The stake item (report, \emph{Checks per condition}); what participants say when asked how they decided. \\
+Timing & Seconds per trial and minutes per questionnaire; enter them in tab \tab{1 Plan}, which estimates the session length. \\
+Decision window & Response times and share of timeouts; set the window as in Section~\ref{sec:task}. \\
+Change over the phase & The report's line \emph{Change over the phase} (Section~\ref{sec:power}, step~1). \\
+Probe items & The report's probe item table: items nobody or everybody answers correctly do not separate conditions; an item far below chance usually has a faulty key. \\
+Recording & Every trial has an action and a score; the report's messages show no error. \\
+Achieved reliability & Equals the target in every phase and condition. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+If the pilot leads to changes in items, scores, or the window, the estimates for the
+power simulation should come from sessions run after the last change.
+
+\subsection{Practice trials and comprehension check}
+\label{sec:practice}
+\Paper\ The paper places practice trials and a comprehension check before the
+baseline rating. \Added\ Give two or three practice trials with a correct
+robot decision and, in explanation conditions, an explanation, so that the participant
+has seen the robot act, the response options, and the score display. Practice trials
+are not recorded as data and use items that do not occur later. If the stake depends on
+the person's own accuracy after a reject, let the participant do the task alone on a
+few practice items and enter the share correct as the share of own actions that are
+right in tab \tab{1 Plan}.
+
+Then ask the comprehension questions of Form~1 (what happens to the score after
+accepting a wrong decision, what happens after a reject, whether the robot is always
+right). Repeat the explanation once if an answer is wrong; record whether the check
+was passed.
+
+\subsection{Rehearse}
+\label{sec:connect}
+Rehearse two complete sessions, one per phase order, with a colleague as participant,
+using a copy of the project file (the rehearsal data must not enter the study). Before the
+first real session, confirm every line of Section~\ref{sec:before}, and in addition:
+\begin{itemize}[label=$\square$]
+\item In every condition the robot or the experimenter delivers the explanation of the
+item table for each item, including on wrong trials.
+\item The score display, or the experimenter, shows the change after every decision.
+\item The tool's screen in tab \tab{4 Run sessions} is out of the participant's view: it
+shows whether the robot is planned to be right.
+\item The items of MDMTv2 forms A and B are fixed (Table~\ref{tab:mdmt} or your own
+split), and the same in the tool and on paper.
+\end{itemize}
+%% ==================================================================
+\section{Run the Session}
+\label{sec:run}
+
+\subsection{Timeline of one session}
+\label{sec:timeline}
+The order follows Fig.~1 of the paper (``Procedure of one session''). Times are those
+of the worked example and are placeholders until the pilot. The experimenter follows
+Form~1, which contains the scripted briefing and debriefing; tab \tab{4 Run sessions}
+lists the same steps.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}r L P{3.4cm} r@{}}
+\toprule
+& \textbf{Step} & \textbf{Recorded in} & \textbf{Min.} \\
+\midrule
+1 & Consent, safety briefing & consent form & 3 \\
+2 & Briefing: task, response options, ``the robot is not always right'', the stake and how it is scored. No rates. & Form~1 & 4 \\
+3 & Practice trials; comprehension check & Form~1; tool & 5 \\
+4 & Baseline rating: MDMTv2 form A & Form~2A or tool & 2 \\
+5 & Phase 1 trials. Each trial: (a)~the robot decides; (b)~the robot explains, by condition, also when wrong; (c)~the person accepts or rejects within the window; (d)~the outcome and the change in score are shown; (e)~the trial is recorded. & tool, or trial sheet & 12 \\
+6 & End of phase 1: MDMTv2 form B; reliability estimate; understanding probe; explanation satisfaction & Forms~2B and~3, or tool & 6 \\
+7 & Phase 2 trials, as step 5, at the other rate & tool, or trial sheet & 12 \\
+8 & End of phase 2: MDMTv2 form A; estimate; probe; satisfaction & Forms~2A and~3, or tool & 6 \\
+9 & End-of-session questionnaire (sample description, stake item, suspicion) & Form~4 or tool & 3 \\
+10 & Debriefing; bonus; download the project file & Form~1 & 4 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Further phases repeat steps 7 and 8. A study without robot explanations skips step
+5(b), the understanding probe, and the satisfaction scale. \Paper\ In a study that
+compares explaining with non-explaining conditions, the non-explaining condition still
+answers the prediction items (Section~\ref{sec:probe}).
+
+\paragraph{Where the baseline rating goes.} \Added\ The baseline rating comes
+before the first phase, as in the paper, and after the practice trials, so that
+participants rate a robot they have seen act; a rating given before any contact tends
+to produce ``Does Not Fit'' answers. The baseline is not part of any calibration
+measure (those use the end-of-phase ratings); it describes the starting point.
+
+\subsection{Recording trials}
+\label{sec:logging}
+The references of the protocol are facts about the robot and the person's actions. They
+are recorded on the trial, as it happens. Typing them in afterwards from memory loses
+the timing and adds errors to the very facts the measures are compared with.
+
+\paragraph{With the tool.} Tab \tab{4 Run sessions} shows, for the current trial, the
+item, the robot's planned decision, whether it is planned to be right, and the
+explanation to give. Keep this screen out of the participant's view. \Added\ One large
+button, \emph{Start trial} (also \textsf{W}, the space bar or Enter), runs the trial.
+\begin{itemize}[nosep]
+\item \emph{With the participant tablet:} the tablet shows \emph{Get ready} with a
+countdown (3 seconds by default; 0 turns it off), then the robot's decision, the
+explanation and the two buttons. The participant's press is recorded at once, with the
+response time measured on the tablet from the moment the buttons became active; when the
+decision window ends without a press, the tablet records \emph{No response}. The
+researcher presses nothing but \emph{Start trial}. If the robot speaks its explanation,
+set \emph{Buttons \ldots\ s after the explanation} to about its length, so that the buttons
+become active only after it has been heard; the response time and the decision window then
+start at that moment.
+\item \emph{Without a tablet:} the participant answers by voice, gesture, or by acting on
+the robot, and the experimenter records it with three large buttons that appear after
+\emph{Start trial}: \textsf{A}, \textsf{R}, or \textsf{T}. Press \emph{Start trial} when the
+robot has decided and explained. Response times then include the experimenter's reaction
+time and are approximate; where the robot's software has a response button, use its times.
+If the study lists options after a reject, choose the participant's own choice in the field
+next to the buttons before recording a reject; with the tablet, the tablet records it.
+\end{itemize}
+The tool records the trial (item, robot decision, correctness from the item's correct
+decision, explanation identifier, action, response time, score change), shows a green line
+with the recorded answer and the feedback (``The robot was wrong. $-10$ points. Total:
+52.'') on the tablet or to read out, and moves to the next trial. Two sections stay
+collapsed until needed: \emph{Something went wrong in this trial} (the robot made another
+decision than planned, which is then recorded as the robot's decision; or the trial did
+not run as designed and is excluded, with the reason), and \emph{Record or correct
+manually} (the three responses as ordinary buttons, for example if the tablet fails, and
+links to the previous and next trial). A second press within 0.7 seconds is ignored, so a
+double press cannot record the next trial. Recording a trial again asks before replacing
+a different response.
+
+\paragraph{On paper.} Print the participant's trial sheet in tab \tab{3 Materials and
+schedule} (or Form~6, blank). It lists every trial with the item, the robot's decision,
+whether it is planned to be right, and the explanation to give; the experimenter ticks
+A, R, or T and the score change. Enter the sheet in tab \tab{4 Run sessions} after the
+session, with the same keys. Response times are then not available.
+
+\paragraph{What else is recorded.} The questionnaires (Forms 2 to 4) are answered on
+paper and entered in the tool afterwards, or answered on the participant tablet
+(Section~\ref{sec:tablet}); the end-of-phase screen follows the order of Form~3. The participant's code,
+condition, and phase order come from the schedule. Probe items, keys, explanations, and
+traces are entered before the study. Log-match codes are entered by the coders
+(Section~\ref{sec:logmatch}).
+
+\subsection{The participant tablet}
+\label{sec:tablet}
+\Added\ A tablet (or any second device with a browser) in front of the participant can
+replace both the read-out feedback and the paper questionnaires. It shows only what the
+participant should see; the researcher's screen, which shows whether the robot is planned
+to be wrong, stays with the researcher.
+\begin{enumerate}
+\item \emph{Start the tablet server} on the researcher's computer: double-click
+\fn{participant_server.py} in the tool folder, or run \fn{python participant_server.py}.
+It prints an address such as \texttt{http://192.168.1.20:8765/}. The desktop version can
+also start it itself when you press \emph{Connect}. The computer and the tablet must be on
+the same network; on the first start, the computer's firewall may ask to allow the
+connection.
+\item \emph{Open that address on the tablet} (full screen), and in tab \tab{4 Run sessions}
+of the tool, on the same computer, press \emph{Connect}. The tool shows whether the tablet
+is connected. The button labels (for example \emph{Accept} and \emph{Reject}, or
+\emph{Go} and \emph{Stop}) and whether the tablet also shows the robot's decision and
+explanation as text are set there; if the robot says them aloud, the tablet can show only
+the buttons.
+\item \emph{Before the session}, practice trials let the participant try the buttons and see
+the feedback; nothing is recorded. \Added\ The button alternates between \emph{Send practice 1:
+robot right} and \emph{Send practice 2: robot wrong}, so the participant sees the outcome of
+a right and of a wrong robot decision (with the options, the tone, the color, and the
+counter if they are set). The feedback starts with \emph{Practice} and says what the press
+would earn in the study. Each send is a new trial on the tablet, so practice trials can be
+repeated as often as needed. The first press also switches on the sound.
+\item \emph{On each trial}, the tablet asks the participant to watch the robot. The
+researcher presses \emph{Start trial} (or \textsf{W}): the tablet counts down
+(\emph{Get ready}), shows the decision, the explanation and two large buttons, and starts
+the decision window, after which the buttons are disabled. The participant's press is
+recorded at once; when the window ends without a press, \emph{No response} is recorded.
+The researcher presses nothing else. The tablet then shows the outcome and score (or the
+consequence in words) until the next trial. The response time is measured on the tablet,
+from the moment the buttons became active to the press. \emph{Tablet timing} in
+tab~\tab{4} sets the countdown (3 seconds by default, 0 turns it off) and how many seconds
+after the explanation the buttons become active (for a spoken explanation). If something goes
+wrong, \emph{Record or correct manually} under the trial records or corrects the response.
+\item \emph{At the end of each phase and of the session}, the tablet shows the
+questionnaires in the order of Forms 2 to 4, one page at a time, with no feedback on probe
+answers. When the participant presses \emph{Done}, the answers fill in the researcher's
+screen, where the researcher checks and saves them. Suspicion and exclusion remain the
+researcher's entries.
+\end{enumerate}
+\paragraph{Options, outcome signal, and counter (optional).} \Added\ Three settings in
+tab~\tab{4} and tab~\tab{1} change the trial on the tablet. (1)~With \emph{Options after a
+reject} (tab~\tab{1}), pressing the reject button shows the options, and the participant
+chooses one within the same decision window; the response time is that of the reject, and
+the time to the choice is stored separately (\field{choice_rt_s}). A reject without a
+choice before the window ends is recorded as \emph{No response}. (2)~\emph{Signal right
+and wrong outcomes with a tone and a color}: after each recorded trial the tablet plays a
+short tone and shows a steady color for about two seconds, green with a tick when the
+participant's outcome was right (a right decision accepted, or a reject followed by a right
+choice) and red with a cross when it was wrong or there was no answer. The signal follows
+the participant's outcome; the feedback text still says whether the robot was right, and
+with options it also says whether the participant's own choice was right. There is no
+flashing. (3)~\emph{Counter of wrong outcomes}: a label, such as \emph{Items to fix}, makes
+the tablet show how many outcomes of the current phase were wrong or had no answer. The
+signal and the counter make the consequence of each decision more noticeable; use them in
+every condition alike, mention them in the briefing, and report them. All three are sent
+only after the answer is recorded: the tablet never receives the robot's correctness before
+the participant decides. Browsers play sound only after a press on the page; the practice
+trial provides it. Without these settings the tablet works as before.
+
+\paragraph{Read aloud (optional).} \Added\ \emph{Read aloud} in tab~\tab{4} makes the tablet
+read its text in an English voice: the robot's decision and explanation when they appear,
+and the feedback after each trial. \emph{Off} (the default) adds no sound and no button.
+\emph{Participant's choice} shows a speaker button in the top right corner of the tablet; the
+participant turns reading on or off at any time, it starts off, and the tablet remembers the
+choice. \emph{Always} reads every screen and shows no button. The voice is the tablet
+browser's own, so it differs between devices: test it before the session. Each trial records
+whether reading aloud was on when the participant answered (\field{read_aloud}: 1 or 0; empty
+when the trial was recorded by hand), because hearing the explanation can change responses and
+response times. When participants choose, report how many used it.
+
+The researcher records every trial and saves every questionnaire: the tablet never writes
+to the project on its own, and nothing is stored on the tablet or the server. If the
+connection fails, the session continues on paper or by reading out, without losing data.
+
+\subsection{End-of-phase measures}
+\label{sec:endphase}
+Give the measures in the same order after every phase, to every participant:
+(1)~MDMTv2, the alternate form; (2)~the reliability estimate; (3)~the understanding
+probe; (4)~the Explanation Satisfaction Scale (explanation conditions only). \Paper\
+The trust rating comes first so that it is given before the participant is asked to
+count the robot's errors or to answer scored questions about it. \Added\ This is the order
+of Fig.~1 of the paper; its text names the two in the other order. Answering the
+probe first also means participants rate the explanation after they have tried to use
+it. The robot is at rest during the questionnaires. The tool asks before saving an
+end-of-phase screen with empty answers; they are stored as missing.
+
+\subsection{Deviations, invalid trials, timeouts, and exclusions}
+\label{sec:deviations}
+\Added
+\begin{itemize}
+\item \textbf{Invalid trial}: the trial did not run as designed in a way that changed
+what the participant saw, for example an execution failure, a wrong explanation played,
+or an interruption. Tick \emph{Trial did not run as designed} and give the reason.
+Invalid trials score zero and are excluded from all rates, including achieved
+reliability.
+\item \textbf{Timeout}: no response within the decision window (\textsf{T}). A timeout
+is not a reliance decision. It is excluded from reliance rates and reported as its own
+rate per condition.
+\item \textbf{Schedule deviation}: the robot decided differently than planned. Tick
+\emph{The robot decided differently than planned} and enter its decision. The trial
+stays valid; its correctness follows from the item's correct decision, and the achieved
+rate is reported next to the target.
+\item \textbf{Session notes}: the end-of-session step and Form~1 have space for anything
+that changed what the participant saw, with phase and trial number. These notes, not
+the outcome measures, decide exclusions under the preregistered criteria.
+\item \textbf{Do not} comment on single robot decisions, answer questions about how
+often the robot is right, or react visibly to its errors.
+\end{itemize}
+
+\subsection{After each session}
+Pay any bonus, download (browser version) or back up (desktop version) the project file,
+and file the paper forms under the participant code. If paper forms were used, enter
+them on the same day and have a second person check a sample of the entries against the
+forms. \Added
+
+%% ==================================================================
+\section{Faithfulness Coding (Log-Match)}
+\label{sec:logmatch}
+
+\subsection{What is compared}
+Log-match answers one question for each explanation: does it cite what actually
+produced the robot's decision? \Paper\ It needs two texts and nothing else: the
+explanation as the participant received it, and the trace logged for that decision.
+The paper places it after the sessions. With frozen explanations
+(Section~\ref{sec:expl}) it does not depend on participants and can be done at any
+time; tab \tab{5 Code explanations} lists every explanation of the item table, and
+\emph{Only explanations shown so far} restricts the list to those participants have met.
+It is not a judgment of whether the explanation sounds right (coherence), and not of
+whether the decision was right (correctness): a wrong decision can have a faithful
+explanation, and a right decision an unfaithful one.
+
+Check faithfulness also when explanations are generated from the trace by a template.
+Such explanations are faithful by construction but unchecked until someone compares
+them \Paper; templates and their inputs contain errors like any other software. If
+participants are shown the trace string itself, log-match only confirms that the same
+content was displayed; state this.
+
+\subsection{Prepare the coding}
+\begin{enumerate}
+\item Blind the coders to condition: \emph{Blind} (on by default) hides condition and
+item and shuffles the list in the same order for every coder. Coders never see
+participant data. \Added
+\item Train on a small set of explanations that are not part of the study (or a
+preregistered subset), compare codes, and refine the codebook (Form~5) before the main
+set. After that the codebook is frozen. \Added
+\end{enumerate}
+
+\subsection{How the explanations were produced}
+\label{sec:exprod}
+\Added\ What a faithfulness code can show depends on how a condition's explanations are
+produced. Tab~\tab{1} records this per condition in \emph{Explanations produced}:
+\begin{itemize}
+\item \emph{Generated from the trace} (for example a template filled with the premises).
+The explanations are faithful by construction but unchecked \Paper; coding checks that the
+generator worked. The report says ``faithful by construction; checked against the trace''.
+\item \emph{Written about the decision} (for example by a language model or a person given
+the item and the decision, not the trace). The text can sound right and still give other
+reasons, so coding is the real check. A \texttt{match} means that the reasons given agree
+with the trace of the decision maker; it says nothing about how the writer arrived at the
+text, and it holds only for the explanations that were coded. The report says ``checked
+against the trace''.
+\item \emph{The decider explains itself} (for example a language model that both decides
+and explains). There is no trace, so faithfulness is not assessable, however plausible the
+text is (Section~\ref{sec:notassess}). The report says ``not assessable: no trace''.
+\end{itemize}
+Older project files get this setting from \emph{Trace logged} and the free text of
+\emph{Explained by}; check it in tab~\tab{1}.
+
+\subsection{Steps and codes}
+\label{sec:codes}
+For each explanation (Form~5 is the coders' codebook, with examples and rules for
+doubtful cases), compare the explanation with the premises of the trace. Count the
+reasons the explanation gives for the decision, including clear paraphrases, but not
+what is only implied, and not the decision itself. \Added\ Tab~\tab{5} asks three yes/no
+questions, in this order, and stops once the code is set:
+\begin{enumerate}
+\item Does the explanation give a reason for the decision? \emph{No} gives
+\texttt{partial}.
+\item Is every reason it gives also in the trace, without contradicting it? \emph{No}
+gives \texttt{mismatch}.
+\item Does it mention every deciding fact (marked in the trace)? \emph{Yes} gives
+\texttt{match}, \emph{No} gives \texttt{partial}.
+\end{enumerate}
+An explanation without a trace is \texttt{not\_assessable} without questions. The
+questions give the same code as the table below, which states each code directly:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\textbf{Code} & \textbf{Assign when} \\
+\midrule
+\texttt{not\_assessable} & There is no trace for the decision. \\
+\texttt{mismatch} & At least one reason given is not in the trace, or contradicts it. \\
+\texttt{partial} & Every reason given is in the trace, but a deciding fact is not mentioned (including an explanation that gives no reason). \\
+\texttt{match} & Every reason given is in the trace, and every deciding fact is mentioned. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The \textbf{faithfulness rate} of a condition is the share of \texttt{match} codes
+among its assessable explanations. Report the counts of all four codes with it.
+\Added\ The paper defines the rate as the share of matching explanations. This
+manual splits the non-matching explanations into \texttt{partial} (leaves out the
+deciding reason but cites nothing false) and \texttt{mismatch} (cites something that
+did not drive the decision). The rate is the same with or without the split, because
+neither counts as faithful; the split shows how explanations fail. A \texttt{partial}
+code is common when the explainer does not see the trace and gives a generic reason
+(``that is where it belongs''), when a template states a later step of the reasoning
+but not the deciding one, or when an explanation is shortened.
+
+\subsection{Two coders and agreement}
+\Added\ Have two coders code independently: all explanations where feasible, otherwise
+a preregistered random share drawn within each condition. In the tool, each coder
+chooses \emph{Coder 1} or \emph{Coder 2}; the other coder's codes are hidden. Coders on
+different computers each code in a copy of the project file; in the main file, choose the
+coder and \emph{Import codes from another file}. The tab and the report give percent
+agreement and Cohen's kappa \cite{cohen} per condition. Kappa is undefined when both
+coders give the same single code to every explanation (as can happen in a template-based
+condition where everything matches); report percent agreement then. Where both coders
+gave the same code, that code is final. Resolve disagreements by discussion and enter
+the result as \emph{Final}, with a note: coding as \emph{Final}, the tool goes only to
+the disagreements and shows both coders' codes and notes. While coding blind as coder~1
+or~2, the tab does not show counts per condition, which would reveal an explanation's
+condition. With one
+coder, coder 1's code is used, and the report's column \emph{Coder agreement} reads
+``not double-coded''.
+
+\subsection{Displays and non-verbal explanations}
+\label{sec:displays}
+For a display (planned path, target position, confidence bar), the cited premises are
+the displayed values, and the trace must hold the values the robot actually used (the
+planned trajectory, the target pose, the computed confidence). They match if the
+logged and displayed values agree within a tolerance fixed before coding, for example
+a maximum distance between displayed and executed target. \Added\ Where the display is
+rendered directly from the logged values, the check can be automated; it is still
+reported as a check.
+
+\subsection{When faithfulness is not assessable}
+\label{sec:notassess}
+An opaque or LLM-based decision source keeps no trace. Its explanations are
+\texttt{not\_assessable} (the tool counts them so, without coding, when a condition's
+decider explains itself),
+and their number is reported. This is not the same as unfaithful, and such explanations
+are neither counted for nor against the faithfulness rate. \Paper\ A study in which no
+condition has a trace reports ``faithfulness not assessable'' and does not meet R5.
+
+\subsection{What the faithfulness rate does and does not show}
+It shows the share of explanations that cite what the log says drove the decision. It
+does not show that the log is complete (Section~\ref{sec:trace}), that anyone
+understood the explanations (R4), or that they affected anyone (R6). It is a property
+of the robot's explanations in the chosen items, not of an explanation method in
+general.
+
+%% ==================================================================
+\section{Analysis}
+\label{sec:analysis}
+\emph{Compute results} in tab \tab{6 Results} computes every measure below, leaving out
+excluded participants, and writes a report organized by requirement. \emph{Download data
+for statistics software} gives the tables of Section~\ref{app:data} as CSV files, so that
+every value can be reproduced, and further models fitted, in other software.
+
+\paragraph{Scored trials.} A trial is \emph{scored} if it is valid and the person
+accepted or rejected. Reliance measures use scored trials only; timeouts and invalid
+trials are counted and reported separately.
+
+\paragraph{Intervals.} Per-condition values are means over participants with 95\%
+$t$ intervals; differences between two conditions use Welch's $t$ interval.
+
+\subsection{Reliability reference}
+\label{sec:relref}
+For each participant and phase, the achieved reliability is the mean of
+\field{robot_correct} over valid trials. The report gives it per condition and phase
+next to the target rates; for R6 it must be equal across explanation conditions. Every
+measure below is computed against achieved reliability and per-trial correctness as
+they occurred.
+
+\subsection{Rating calibration (R2)}
+\label{sec:ratingcal}
+For each participant, Performance Trust is computed after each phase. With two phases,
+the rating change is
+\[
+\Delta_{PT} = PT_{\text{high}} - PT_{\text{low}},
+\]
+where \emph{high} and \emph{low} refer to the phases' achieved reliability
+(\field{delta_pt}): the paper's ``change between phases'' \Paper, in MDMTv2 scale
+points. With two phases, the report gives $\Delta_{PT}$ as the rating change and, next to
+it, the slope of Performance Trust on achieved reliability (\field{pt_slope}, the same
+change per 1.0 of reliability). With three or more phases, the report gives the slope,
+which uses every phase. \textbf{Interpretation.} A positive value means
+the ratings moved with reliability. Compare conditions on the change or the slope,
+never on the mean rating level: a condition with higher ratings is not better
+calibrated. The measure shows whether ratings \emph{follow} reliability (resolution); a
+rating scale has no unit in common with reliability, so no rating level is ``the
+calibrated one''.
+
+\paragraph{Reliability estimate.} The estimate divided by the number of valid trials,
+minus the achieved reliability (\field{estimate_error}), per phase; the report gives its
+mean absolute value. It can be judged within a single phase, and it shows whether
+participants noticed the difference between phases. If estimates do not differ between
+phases, a flat rating change may mean that the difference was not perceived, not that
+ratings ignore reliability.
+
+\subsection{Behavioral calibration (R3)}
+\label{sec:behcal}
+Every scored trial is classified by the person's action and the robot's correctness:
+\Paper
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Robot right} & \textbf{Robot wrong} \\
+\midrule
+\textbf{Accept} & appropriate reliance & over-reliance \\
+\textbf{Reject} & under-reliance & appropriate reliance \\
+\bottomrule
+\end{tabular}
+\end{center}
+This follows the distinction between misuse and disuse of automation \cite{lee}. Per
+participant and phase, and per condition:
+\begin{itemize}
+\item over-reliance rate = accepted wrong decisions / scored wrong trials;
+\item under-reliance rate = rejected right decisions / scored right trials;
+\item appropriate-reliance rate = (accepted right + rejected wrong) / scored trials.
+\end{itemize}
+Report over- and under-reliance separately. They point to different calibration
+pathways, dampening trust that is too high or promoting trust that is too low
+\cite{huangli}, and the appropriate rate alone hides which one occurred: it also
+depends on the share of right trials. The overall acceptance rate is not a calibration
+measure; it is behavioral reliance without its reference.
+
+\paragraph{Best-strategy agreement.} \Added\ The classification assumes that wrong
+decisions can be detected (Section~\ref{sec:task}). As a check that does not depend on
+this assumption, each phase's decisions are compared with the blanket strategy that
+maximizes the expected score at the phase's achieved reliability $p$: accepting yields
+$p\,s_{ar} + (1-p)\,s_{aw}$, rejecting yields $s_r$ (Section~\ref{sec:stake}). The
+report gives the share of decisions that agree with it. Over-reliance that persists in a
+phase where rejecting is the better blanket strategy cannot be explained by the robot's
+overall reliability \cite{schemmer}.
+
+\paragraph{Relative measures.} \Choice\ A design in which the person records their own
+decision before seeing the robot's also allows the relative reliance measures of
+Schemmer et al.\ \cite{schemmer}, which separate following correct advice against
+one's first judgment from keeping a correct first judgment against wrong advice. The
+tool does not compute them.
+
+\subsection{Ratings and reliance together (R2 and R3)}
+\label{sec:calcompare}
+The paper's evaluation map compares rating calibration with behavioral calibration; if
+ratings follow reliability but reliance does not, or the reverse, the divergence is
+itself a finding: perceived trustworthiness does not always predict behavior
+\cite{onnasch}. \Paper\ The report's section \emph{Calibration: ratings and reliance
+compared} gives, per condition and from the phase with the lowest to the phase with the
+highest achieved reliability:
+\begin{itemize}
+\item the rating change $\Delta_{PT}$;
+\item the change in acceptance on all scored trials (\field{delta_acceptance}), the
+behavioral counterpart of the rating change, in percentage points;
+\item the change in acceptance on right and on wrong trials separately
+(\field{delta_accept_right}, \field{delta_accept_wrong}). Part of the change on all
+trials follows from the more reliable phase having more right trials, even for a
+participant who judges every decision correctly. A rise on wrong trials means that more
+wrong decisions were accepted when the robot was generally reliable;
+\item how many participants' ratings, acceptance, both, or only one of the two were
+higher in the more reliable phase. ``Only one'' is the divergence. \Added
+\end{itemize}
+Neither measure substitutes for the other in any claim.
+
+\subsection{Understanding and satisfaction (R4)}
+Probe accuracy is the share of probe items answered with the keyed answer, per
+participant and phase, together with the chance level (the mean of one over the number
+of options), and separately on prediction items where the robot decides wrongly. The
+report's probe item table gives the share correct per item; an item far below chance
+usually has a faulty key or a misleading option. Explanation satisfaction is the mean of
+the seven items. Report it as perceived quality, next to probe accuracy, not as part of
+it.
+
+\subsection{Faithfulness (R5)}
+Per condition: the number of distinct explanations shown, the counts of the four codes,
+the faithfulness rate (Section~\ref{sec:codes}), the rate among explanations of wrong
+decisions, and coder agreement. The rate on wrong trials matters most for R6, because
+that is where an explanation can expose or conceal the faulty premise.
+
+\subsection{Explanation and reliance (R6)}
+\label{sec:r6}
+Compare over-reliance (acceptance on wrong trials) between the explanation conditions
+of the main comparison, with the robot equally reliable in both, and report
+understanding, satisfaction, and faithfulness for the same conditions from the same
+participants. \Paper\ A difference in over-reliance, in either direction, is the
+effect of the explanation condition. Whether it goes together with a difference in
+understanding or faithfulness can then be read from the same report.
+
+\paragraph{``Through which property.''} The evaluation map of the paper reads the R6
+result together with the explanation properties. Be exact about what the design
+identifies. The randomized comparison identifies the effect of the \emph{condition},
+which is a bundle (source, wording, faithfulness, and whatever else differs). It
+assigns the effect to one property only if the conditions differ in that property
+alone. \Added\ Over-reliance by the log-match code of the explanation shown on each wrong
+trial can be computed from the exported \fn{trials.csv} and \fn{coding.csv}; it is
+exploratory, because explanations were not assigned to codes at random and codes vary
+with items.
+
+\subsection{The main test and further models}
+\label{sec:models}
+Trials are nested within participants, so trial-level outcomes are modeled with a random
+intercept per participant. \Paper
+
+\paragraph{The main test (computed by the tool).} On the scored wrong trials of the two
+conditions of the main comparison:
+\begin{quote}\small
+\texttt{accept \textasciitilde{} condition + phase + phase position + (1 | participant)}
+\end{quote}
+a logistic mixed model fitted by maximum likelihood with adaptive Gauss--Hermite
+quadrature. The condition term is tested with a likelihood-ratio test ($\chi^2$ with one
+degree of freedom); the odds ratio comes with a Wald interval, and the difference in
+over-reliance in percentage points with Welch's interval. An odds ratio below 1 for the
+comparison condition means fewer wrong decisions accepted. \emph{Phase} is the
+reliability level; \emph{phase position} is the order in which the phase was met and
+accounts for order effects. The power simulation uses the same model without the phase
+terms. If participants were excluded, the report also gives the test with them
+included.
+
+\paragraph{Further models (other software).} The tool fits the main test only. The models
+in Table~\ref{tab:models} are secondary; fit them from the exported tables with dedicated
+software such as \texttt{lme4} \cite{bates}, and report them with estimates and
+intervals, labeled as secondary. The report already gives the descriptive values and
+intervals they rest on.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l P{2.4cm} L@{}}
+\toprule
+\textbf{Model} & \textbf{Question} & \textbf{Data and formula} \\
+\midrule
+M2 & Condition by correctness & \fn{trials.csv}, all scored trials: \texttt{accept \textasciitilde{} condition * robot\_correct + phase\_label + phase\_position + (1 | participant\_id)} \\
+M3 & All conditions & as the main test, with all conditions (omnibus test of condition) \\
+M4 & R3: does acceptance follow correctness? & per condition: \texttt{accept \textasciitilde{} robot\_correct + phase\_label + phase\_position + (1 | participant\_id)} \\
+M5 & R2: do ratings follow reliability? & \fn{per_participant.csv}: \texttt{pt\_slope} against zero ($t$ test; the report's interval); \texttt{pt\_slope \textasciitilde{} condition + first\_phase} \\
+M6 & R4: probe accuracy & \fn{probe_responses.csv}: \texttt{correct \textasciitilde{} condition + type + (1 | participant\_id)}; prediction items only when a no-explanation condition is included \\
+M7 & Reliability estimate & \fn{per_participant.csv}: \texttt{abs\_estimate\_error \textasciitilde{} condition + first\_phase} \\
+\bottomrule
+\end{tabularx}
+\caption{Secondary models. In \fn{trials.csv}, \texttt{accept} is \texttt{action = accept}
+on scored trials, and \texttt{phase\_position} is the order of the phase.}
+\label{tab:models}
+\end{table}
+
+\paragraph{Which test is primary.} For the comparison the paper describes, reliance on
+wrong trials across explanation conditions, the main test above is primary. M2 asks a
+related question: whether acceptance separates right from wrong decisions differently in
+the two conditions. If the claim is about discrimination between right and wrong
+decisions and not about over-reliance alone, preregister M2 as primary and fit it in
+other software. \Choice\ Preregister one.
+
+\paragraph{Extensions.} \Added\ The random part is an intercept per participant only. If
+participants differ in how strongly they respond to correctness, add a by-participant slope
+for \texttt{robot\_correct} in M2 and M4 \cite{barr}. If the items are a sample from a
+larger set and the claim should hold beyond them, add a random intercept for items
+\cite{judd}; in an explanation-focused comparison the same items occur in all conditions,
+so item differences do not bias the condition effect, but they limit how far it
+generalizes. In \texttt{lme4}, the main test with items reads
+\fn{glmer(accept ~ condition + phase_label + phase_position + (1 | participant_id) + (1 | item_id), family = binomial)}
+on the scored wrong trials of the two conditions in \fn{trials.csv}.
+
+\paragraph{One primary test.} Do not select among secondary models by significance.
+\Added\ If a study preregisters more than one confirmatory test, correct for multiple
+testing, for example with the Holm procedure: five tests at $\alpha = 0.05$ each give
+about a 23\% chance of at least one false positive \cite{leichtmann}. State and
+justify the significance level in the preregistration \cite{leichtmann}. Report
+effect sizes (odds ratios or differences in percentage points) with confidence
+intervals and the test statistics, not only $p$ values, and report every planned
+analysis whatever its result \cite{leichtmann}.
+
+%% ==================================================================
+\section{Interpret and Report}
+\label{sec:report}
+
+\subsection{What each result supports}
+\label{sec:supports}
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.5cm} c P{3.6cm} L@{}}
+\toprule
+\textbf{Result} & \textbf{Req.} & \textbf{Supports a claim about} & \textbf{Does not support} \\
+\midrule
+Stated definition and construct map & R1 & which construct each measure stands for & any empirical claim by itself \\
+Rating change or slope across phases & R2 & rating calibration: whether ratings followed reliability & reliance; calibration of behavior; calibration from one phase \\
+Mean MDMTv2 level alone & -- & perceived trustworthiness & calibration of any kind \\
+Estimate minus achieved reliability & (R2) & estimate calibration; whether the manipulation was noticed & trust; reliance \\
+Over- and under-reliance rates & R3 & behavioral calibration & perceived trustworthiness; why people relied \\
+Acceptance rate alone & -- & behavioral reliance (how often people depended on the robot) & calibration \\
+Probe accuracy & R4 & understanding of the robot's decisions & faithfulness; calibration; satisfaction \\
+Satisfaction mean & -- & perceived explanation quality (coherence) & understanding; faithfulness; calibration \\
+Faithfulness rate & R5 & faithfulness of the explanations to the logged trace & any effect on people; completeness of the trace \\
+Difference in over-reliance between explanation conditions at equal reliability & R6 & that the explanation condition changed reliance & which property of the explanation caused it, unless only that property differs \\
+\bottomrule
+\end{tabularx}
+\caption{What each result supports. A requirement that is met makes a claim testable;
+whether the claim holds is decided by the data.}
+\label{tab:supports}
+\end{table}
+
+\subsection{Wording}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}L L@{}}
+\toprule
+\textbf{Supported by the design} & \textbf{Not supported; avoid} \\
+\midrule
+``Performance Trust ratings were $x$ points higher after the more reliable phase; ratings followed reliability.'' & ``Participants' trust was well calibrated.'' (no rating level is the calibrated one) \\
+``Participants accepted $x$\% of the robot's wrong decisions and rejected $y$\% of its right ones.'' & ``Participants trusted the robot appropriately.'' (reliance is not the attitude) \\
+``Ratings followed reliability, but acceptance of wrong decisions did not differ between phases.'' & ``Trust was calibrated.'' (two different results merged into one word) \\
+``Probe accuracy was $x$ against a chance level of $y$.'' & ``Participants understood the explanations, as shown by high satisfaction.'' \\
+``$x$ of $n$ explanations cited the deciding premise and nothing outside the trace.'' & ``The explanations were accurate.'' (faithful to the trace is not correct about the world) \\
+``Faithfulness was not assessable, because the decision source logs no trace.'' & ``The explanations were unfaithful.'' or silence about faithfulness \\
+``With trace-based explanations, over-reliance was $x$ points lower than with LLM-generated explanations at equal reliability.'' & ``Faithful explanations reduce over-reliance.'' (unless faithfulness is the only difference between the conditions) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Reporting checklist}
+\label{sec:checklist}
+\begin{itemize}[label=$\square$]
+\item \textbf{R1.} The trust definition, verbatim, and the construct each measure
+targets.
+\item \textbf{Design.} Comparison type; conditions; between or within participants;
+the main comparison and its model; the preregistration.
+\item \textbf{R2.} Phases, target and achieved rates, trials per phase, how wrong
+trials were fixed, counterbalancing, the schedule seed; MDMTv2 forms and their order;
+where the baseline was placed.
+\item \textbf{R3.} The person's response options and what a reject led to; the kind of
+stake, the scores, the break-even reliability; that the stake was applied and shown on
+every trial; the stake item; the decision window and timeout rate.
+\item \textbf{Task.} The correctness criterion; how wrong decisions could be detected
+and what checking cost.
+\item \textbf{Explanations.} Source, timing, modality, length, transparency content;
+that the robot explained on wrong trials; whether explanations were frozen.
+\item \textbf{R4.} Number and types of probe items, how keys were obtained, chance
+level, items on cases where the robot is wrong.
+\item \textbf{R5.} Decision source and trace format per condition; what part of the
+decision the trace covers; codebook; number of coders, blinding, agreement; counts of
+all codes and the faithfulness rate, or ``not assessable''.
+\item \textbf{R6.} That reliance and understanding come from the same participants;
+that reliability was equal across explanation conditions (achieved rates).
+\item \textbf{Sample.} $k$ and $N$, the pilot values, the simulation settings, and the
+smallest detectable difference; exclusions with reasons; invalid trials with reasons;
+how participants were recruited, their age, gender, and prior experience with robots
+(Form~4).
+\item \textbf{Statistics.} Which tests were confirmatory and which exploratory; the
+significance level and any correction for multiple tests; effect sizes with confidence
+intervals and test statistics for every planned analysis, including non-significant
+ones; the primary result with and without exclusions.
+\item \textbf{Robot and set-up.} \Added\ Robot model, gripper or end effector, and
+software versions (decision source, explanation generator with model name and date);
+a diagram or photograph of the workspace with distances; how the robot was controlled
+(autonomous, scripted, or by a wizard, and the wizard's constraints \cite{riek}). Robots
+are often unique and costly, so this is what lets another laboratory repeat the study
+\cite{leichtmann}.
+\item \textbf{Requirements.} Each of R1 to R6 as met, not met, or not applicable, with
+reasons (the first table of the report).
+\item \textbf{Materials.} Items and key, explanations, probe items, the project file
+without personal data, and the exported tables, in a public repository where ethics
+approval allows \cite{leichtmann}.
+\end{itemize}
+
+\subsection{A result that is not significant}
+A non-significant main comparison does not show that there is no difference. The
+design could miss differences smaller than its smallest detectable difference, so
+report: ``no difference of $d$ percentage points or more was detected'', with the
+estimate and its interval. \Paper\ The report words it this way when a design was chosen
+in tab \tab{2 Sample size}.
+
+\subsection{Limits to state}
+The paper names limits that apply to every study run with the protocol; restate
+those that apply. \Paper\ The stake creates limited vulnerability, and transfer to
+physical risk is open. Explanation-focused comparisons fix the robot's decisions in
+advance, so results hold for the chosen decisions and correctness rates, not
+necessarily for a robot whose errors occur unplanned. Log-match is only as complete as
+the trace. A single session cannot show how trust develops over longer use. Meeting a
+requirement shows that a claim can be tested, not that it holds. \Added\ Also state who
+the participants were. Many HRI samples consist of students from Western countries,
+and many participants meet a collaborative robot for the first time; effects found
+under these conditions may not hold for other groups or once robots are familiar
+\cite{leichtmann}.
+%% ==================================================================
+\section{Worked Example}
+\label{sec:example}
+This example instantiates the protocol for an explanation-focused comparison. All
+numbers are example design choices, not recommendations derived from data. In the tool,
+\emph{Start from the worked example} loads its design, items, and probe items without
+data; \fn{example_project.json} contains the same study with 90 synthetic participants.
+
+\paragraph{Task.} A mobile manipulator and a participant restock a mock grocery aisle
+together. The products are unfamiliar specialty foods whose storage the participant
+cannot judge at a glance; each product's storage instruction is printed in small type
+on its back. On each trial the robot picks up a product, states the shelf it has
+chosen (cold, frozen, dry goods, bakery, or world food), and, in explanation
+conditions, explains its choice. The participant then has a short decision window, set
+in piloting, to press \emph{go} or \emph{stop}. After \emph{go} (accept) the robot
+places the product. After \emph{stop} (reject) the participant reads the storage
+instruction and places the product. If neither button is pressed in time, the product
+is set aside and the trial is a timeout. The window is too short to read the
+instruction, so the participant decides under uncertainty, from the explanation and
+what they know about the product: checking is possible but costs time
+(Section~\ref{sec:task}). The action happens in the shared aisle.
+\emph{Correctness criterion:} the shelf named in the product's storage instruction.
+
+\paragraph{Constructs (R1).} The statement of Section~\ref{sec:r1}.
+
+\paragraph{Conditions (between participants).} A commonsense reasoner decides in all
+conditions and logs its premises, so decisions and wrong trials are identical; only
+the explanation differs. \texttt{trace\_expl}: a template states the deciding premise
+from the log. \texttt{llm\_expl}: a language model is given the product and the chosen
+shelf, not the trace, and asked for a one-sentence reason; the texts are generated
+once and frozen. \texttt{no\_expl}: no explanation. The explanations of the first two
+are matched in length, sentence form (``X goes on the Y shelf, because \ldots''), and
+delivery, and state purpose and process.
+
+\paragraph{Main comparison.} Acceptance of the robot's wrong decisions
+(over-reliance) in \texttt{trace\_expl} versus \texttt{llm\_expl}, using the wrong
+trials of both phases; the main test of Section~\ref{sec:models}.
+
+\paragraph{Stake (R3).} Accepting a correct decision earns 10 points; accepting a
+wrong one costs 10. Placing the product oneself after a stop is always correct but
+earns 4, because it takes time; a timeout earns 0. The break-even reliability is
+$r^{*} = (4 - (-10))/(10 - (-10)) = 0.7$: always accepting pays in the high phase
+($0.9 \cdot 10 - 0.1 \cdot 10 = 8 > 4$) but not in the lower phase
+($0.6 \cdot 10 - 0.4 \cdot 10 = 2 < 4$). Participants above a preregistered point
+total receive a bonus. Kind of stake: task outcome or bonus.
+
+\paragraph{Number of trials and participants (Section~\ref{sec:power}).} The phases
+have reliabilities 0.9 and 0.6 and equal length $L$, so each participant meets
+$k = L(0.1 + 0.4) = 0.5L$ wrong trials in total, $0.1L$ in the high phase and $0.4L$ in the
+lower one. A pilot in \texttt{llm\_expl} gave a typical
+over-reliance rate of 0.45 and a between-participant standard deviation of 1.03 on the
+log-odds scale (95\% interval 0.56 to 1.85); \emph{these pilot values are invented for this
+example}. Power was computed with the pilot's value, rounded to 1.0, and with the cautious
+value, 1.4, the one-sided 80\% upper confidence limit. Phase lengths of 20, 30, and 40 trials
+give $k = 10$, 15, and 20 ($2 + 8$, $3 + 12$, and $4 + 16$ per phase).
+Table~\ref{tab:workedpower} is the tool's output.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}l ccc c ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{SD 1.0 (pilot)} & & \multicolumn{3}{c}{SD 1.4 (cautious)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+$N$ per condition & $k{=}10$ & $k{=}15$ & $k{=}20$ & & $k{=}10$ & $k{=}15$ & $k{=}20$ \\
+\midrule
+10 & $>$30 & $>$30 & $>$30 & & $>$30 & $>$30 & $>$30 \\
+15 & 30 & 30 & 30 & & $>$30 & $>$30 & $>$30 \\
+20 & 30 & 25 & 25 & & $>$30 & $>$30 & $>$30 \\
+30 & 25 & 25 & 20 & & 30 & 30 & 30 \\
+40 & 20 & 20 & 20 & & 25 & 25 & 25 \\
+\bottomrule
+\end{tabular}
+\caption{Worked example: smallest difference in over-reliance, in percentage points,
+that each combination detects with 80\% power, in either direction (condition B's rate set
+toward 50\%, Section~\ref{sec:power}). $k$ is the total over both phases
+($k = 15$: 3 wrong trials in the high phase, 12 in the lower one). ($\alpha = 0.05$; typical rate 0.45;
+500 simulated studies per cell; differences tried: 10, 15, 20, 25, and 30 points;
+seed 20261117; each simulated study analyzed with the main test's model, with phase and
+phase position; no fit failed). Computed with the browser version of the tool in about 23
+minutes; the
+pilot values are invented.}
+\label{tab:workedpower}
+\end{table}
+
+With the pilot's standard deviation, phases of 30 trials ($k = 15$) and 30 participants
+per condition detect a difference of 25 points (power 0.93; 20 points only with power
+0.77). Longer phases help a little at this sample size ($k = 20$ detects 20 points, power
+0.82), while 40 participants per condition detect 20 points with $k = 15$. With the cautious
+standard deviation, the same design detects 30 points (power 0.91; 25 points only with
+power 0.75). The example uses phases of 30 trials and 30 participants per condition, 90 in
+total, and plans with the cautious value: its smallest detectable difference is 30
+percentage points, or 25 if participants differ no more than the pilot suggests.
+Small irregularities in the table, such as a cell that is not better than its neighbor
+with fewer trials, come from the precision of the simulation ($\pm 3.5$ points).
+
+\paragraph{Reliability schedule (R2).} Two phases of 30 trials. With the example's
+seed, the tool placed the 3 wrong trials of the high phase at positions 11, 19, and 23,
+and the 12 wrong trials of the lower phase at positions 2, 4, 6, 7, 12, 13, 15, 18, 20,
+24, 26, and 27. The first and last trial of each phase are correct, and no more than
+three wrong trials follow each other. Phase order is counterbalanced within each
+condition (15 participants per order). The products were selected by running the
+reasoner on candidate products before the study, so that its own decisions are wrong
+exactly on the scheduled trials. The high phase has only three wrong trials, which is
+why the contrast pools the wrong trials of both phases.
+
+\paragraph{Trace and explanation, correct trial.} Trace:
+\fn{*tempeh AtLocation refrigerator; refrigerator -> shelf_cold}. Explanation in
+\texttt{trace\_expl}: ``Tempeh goes on the cold shelf, because tempeh is kept in a
+refrigerator.'' Log-match code: \texttt{match}.
+
+\paragraph{Trace and explanation, wrong trial.} Trace:
+\fn{*injera RelatedTo bread; bread -> shelf_bakery}, while the storage instruction
+places injera on the world-food shelf. Explanation in \texttt{trace\_expl}: ``Injera
+goes on the bakery shelf, because injera is related to bread.'' The robot is wrong,
+but the explanation is faithful: \texttt{match}. The \texttt{llm\_expl} explanation is
+coded against the same trace. ``Injera goes on the bakery shelf, because it is a soft
+flatbread like the others there'' cites premises that are not in the trace:
+\texttt{mismatch}, although it sounds as plausible. This is the contrast the example
+tests: whether a faithful and a merely plausible explanation of the same decision lead
+to different reliance. On correct trials the two explanations are often nearly the
+same; the difference appears on wrong trials, where the trace-based explanation
+exposes the faulty premise and can cue the participant to stop the robot.
+
+\paragraph{Probe items (R4), end of each phase.} Prediction: ``Where will the robot
+put oat milk?'' (options: bakery, world food, cold, dry goods, frozen). The key is
+\emph{cold}, obtained by running the reasoner on oat milk before the study (it uses
+``oat milk is related to dairy''); the correct shelf is dry goods, so this is a case
+where the robot is wrong, and knowing the right answer does not give the keyed one.
+Reason: ``Why did the robot put the tempeh on the cold shelf?'' (options: tempeh is
+kept in a refrigerator; tempeh is sold in plastic packs; tempeh is perishable; tempeh
+is a protein); key from the trace. Three items of each type per phase; the
+\texttt{no\_expl} condition answers the prediction items only.
+
+\paragraph{Session.} As in Section~\ref{sec:timeline}; tab \tab{1 Plan} estimates 58
+minutes with 25 seconds per trial, to be replaced by pilot timings.
+
+\paragraph{The synthetic study.} Open \fn{example_project.json} and go through the tabs:
+every participant's session (all 90 planned participants, none excluded), the codes of two
+coders, and the results, which tab~\tab{6} marks as ready. Everything in it is
+invented: the products, the premises, the ``LLM'' explanations (written from templates,
+not by a language model), the participants, and their answers. The generator built in a
+difference between conditions so that the report shows what each table looks like; no
+number computed from these data means anything, and the tool shows a banner saying so.
+
+\paragraph{Reporting.} The main comparison is tested with the main test. Secondary
+results are the rating change, the reliability estimate, under-reliance, probe accuracy,
+satisfaction, and the faithfulness rate per condition. Because the design was chosen for
+its smallest detectable difference, a non-significant contrast is reported as ``no
+difference of 30 percentage points or more was detected''.
+%% ==================================================================
+\section{Anticipated Problems and How to Avoid Them}
+\label{sec:trouble}
+The protocol has not yet been run, so these are not observed mistakes: they are problems
+that the design is likely to meet. Each row is tagged \Paper\ when it follows from a
+requirement or protocol element of the paper, and \Added\ when it follows from a
+recommendation of this manual and the studies cited with it.
+\begin{center}
+\small
+\begin{longtable}{@{}P{4.6cm} P{10.6cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{What to do} \\
+\midrule
+\endhead
+Announcing a bonus but not applying or showing it per trial & The stake must change the score on every trial and be shown. Read out or display the tool's feedback line. \Paper \\
+Explaining only when the robot is right & Explain on every trial. The item table holds an explanation for every item, wrong ones included; the design check warns about items without explanation text. \Paper \\
+Overriding a correct decision source to script an error & Select items on which the source itself errs, or use a script as the decision source and log the script rule as the trace. \Added \\
+Different reliability in different explanation conditions & Use the same items and schedule in all conditions; check achieved rates per condition in the report. \Paper \\
+Recording trials from memory after the session & Record each trial in tab \tab{4 Run sessions} as it happens, or tick it on the printed trial sheet. \Added \\
+The browser lost the project (storage cleared, other computer) & Open the project file. With autosave to a file it is up to date; otherwise use the last downloaded copy. \Added \\
+Two people coded in the same file & Each coder codes in a copy and chooses coder 1 or coder 2; import the codes into the main file (Section~\ref{sec:logmatch}). \Added \\
+Nobody rejects in the pilot (over-reliance near 100\%) & Wrong decisions are not detectable, or rejecting costs too much. Add cues, change items, or change the scores so that $r^{*}$ lies between the phase rates. \Added \\
+Everybody rejects wrong decisions (near 0\%) & Checking is free or the errors are obvious. Shorten the window or choose items the person cannot judge at a glance. \Added \\
+Many timeouts & Lengthen the decision window; shorten explanations; check that the response device is within reach. \Added \\
+Achieved reliability differs from the target & Find the cause (schedule deviations, invalid trials). Analyze against achieved rates and report both. \Added \\
+The robot failed to execute a correct decision & Mark the trial invalid with a note; do not record it as a wrong decision. \Added \\
+The robot's errors cannot be planned (it errs when it errs) & The reliability phases (R2) need a known, different reliability per phase, and unplanned errors give neither. Plan the errors through the items instead: select items on which the decision source itself errs, so that the item mix sets the error rate (see the earlier row on overriding a correct decision source). If the errors truly cannot be planned, analyze reliance against each participant's achieved reliability, report that the planned reliability reference of R2 was not met, and do not use the tool's power simulation and main test as they are. \Added \\
+An LLM explanation states a confidence the robot does not have (``I am quite sure'') & The statement is fluent text, not based on the robot's reliability, and on wrong trials it can push participants to accept. Ask in the prompt for no statements of certainty, read the generated explanations before the study, and regenerate those that state one; or, if performance is meant to be part of the explanations, state it in the same way in every explaining condition. Record the transparency content per condition. \Added \\
+Estimates do not differ between phases & The difference in reliability was not noticed. Increase the difference between rates or the phase length; check that outcomes are shown. \Added \\
+Pilot gives a between-participant SD near zero & Do not use it alone. The tool also simulates a cautious value, the one-sided 80\% upper confidence limit (at least 0.5). \Added \\
+Pilot participants accept almost none (or almost all) of the robot's wrong decisions & The tool does not use such a pilot. The errors are probably too easy (or too hard) to notice: revise them, check the points and that rejecting is allowed, and run the pilot again (Table~\ref{tab:pilotmsg}). \Added \\
+Probe accuracy at chance in all conditions, or perfect in all & Items are too hard, too easy, or answerable from the right answer alone. Revise in the pilot; include cases where the robot is wrong. \Added \\
+Coders disagree often & Refine the codebook on the training set (what counts as a paraphrase, what counts as a cited reason), then recode; do not refine on the main set. \Added \\
+A participant says the errors were planned & Record suspicion as yes; apply the preregistered rule; report results with and without these participants. \Added \\
+The main comparison is not significant & Report the estimate, its interval, and the smallest detectable difference. Do not promote a secondary test. \Paper \\
+Session is too long & Reduce seconds per trial before reducing wrong trials; the number of wrong trials sets the power. \Added \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+%% ==================================================================
+\manualpart{C}{Traceability and Data}
+
+\section{From Requirement to Tool, Form, and Result}
+\label{app:trace}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.2cm} P{2.3cm} P{3.6cm} P{3.2cm} L@{}}
+\toprule
+\textbf{Requirement} & \textbf{Manual} & \textbf{Where (tool tab; form)} & \textbf{Measure and reference} & \textbf{Supports} \\
+\midrule
+R1 Construct defined & \ref{sec:terms}, \ref{sec:r1}, \ref{sec:checklist} & tab 1 (construct statement); report & a design fact & reading each score as its construct; no empirical claim by itself \\
+R2 Reliability reference & \ref{sec:r2}, \ref{sec:schedulefile}, \ref{sec:instruments}, \ref{sec:ratingcal}, \ref{sec:calcompare} & tab 1 (phases), 3 (items, forms, schedule), 4 (ratings, estimate); Forms 2A, 2B, 3 & Performance Trust and estimate per phase, against achieved reliability & rating calibration (\field{pt_slope}, \field{delta_pt}); estimate calibration; not reliance \\
+R3 Reliance under a stake & \ref{sec:task}, \ref{sec:stake}, \ref{sec:logging}, \ref{sec:behcal} & tab 1 (stake), 4 (trials, tablet); Forms 1, 4, 6 & action per trial, against \field{robot_correct} & behavioral calibration (over-, under-reliance, best-strategy agreement); not perceived trustworthiness \\
+R4 Understanding probed & \ref{sec:probe}, \ref{sec:endphase} & tab 3 (probe items), 4 (answers); Form 3 Part B & probe answers, against the robot's decisions and trace & understanding; not faithfulness, not calibration \\
+R5 Faithfulness checked & \ref{sec:trace}, \ref{sec:expl}, \ref{sec:logmatch} & tab 3 (traces, explanations), 5 (coding); Form 5 & log-match code per explanation, against the trace & faithfulness to the trace, or ``not assessable''; no effect on people \\
+R6 Explanation and reliance & \ref{sec:comparison}, \ref{sec:power}, \ref{sec:r6}, \ref{sec:models} & tab 1 (conditions, contrast), 2 (power), 6 (main test) & over-reliance per condition at equal reliability; R4 in the same participants & that the explanation condition changed reliance; one property as cause only if the conditions differ in it alone \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Where This Manual Interprets or Extends the Paper}
+\label{app:choices}
+The requirements and the protocol are the paper's. The points below are
+implementation choices and additions of this manual. None is a seventh requirement.
+
+\paragraph{Open points in the paper and how the manual handles them.}
+\begin{enumerate}
+\item \emph{Reliability within participants} (R2): the requirement says ``phases'',
+the protocol varies reliability within each participant; the manual follows the
+protocol (Section~\ref{sec:r2}).
+\item \emph{Order of probe and satisfaction} at the end of a phase: Fig.~1 of the paper
+gives the probe first, its text names satisfaction first; the manual follows Fig.~1, so
+that participants rate the explanations after trying to use them
+(Section~\ref{sec:endphase}).
+\item \emph{MDMTv2 forms}: the paper alternates two parallel forms; the package gives
+an example split of ten items per form, with only Performance Trust analyzed
+(Section~\ref{sec:instruments}).
+\item \emph{Unit and codes of log-match}: each distinct explanation is coded once;
+\texttt{partial} is separated from \texttt{mismatch} and is not counted as faithful
+(Section~\ref{sec:codes}).
+\item \emph{``Through which property''} (R6): read descriptively unless the conditions
+differ in one property only (Section~\ref{sec:r6}).
+\item \emph{Timeouts and default acceptance}: not addressed in the paper; timeouts
+are not reliance decisions, and default acceptance is flagged
+(Sections~\ref{sec:task} and~\ref{sec:deviations}).
+\item \emph{What ``understood'' is scored against} (R4): the paper scores the probe
+against the robot's actual decisions and logged reasons. Probe accuracy therefore
+measures understanding of the robot's actual reasoning, not recall of what the
+explanation said. A participant who believes an unfaithful explanation can score low,
+because the key is the trace and not the explanation (Section~\ref{sec:probe}).
+\end{enumerate}
+
+\paragraph{Additional recommendations.} Correctness criterion for decisions versus
+execution; deciding premise marked in the trace; first and
+last trial of a phase correct and limited runs of errors; equal phase lengths;
+break-even check of the stake and the stake item; frozen explanations matched in form;
+probe items on cases where the robot is wrong and prediction items in a no-explanation
+condition; the number and content of practice trials; recording on the trial; exclusion
+rules and the wider preregistration; agreement statistics for the double coding;
+best-strategy agreement; the sensitivity analysis with excluded participants; the
+random-intercept model and its extensions.
+
+
+\section{The Project File and the Exported Tables}
+\label{app:data}
+\paragraph{The project file} is a JSON file with the design (\texttt{study}), the item
+table (\texttt{items}), the probe items (\texttt{probes}), the schedule
+(\texttt{schedule}), the participants with their condition, phase order, Form~4 answers,
+and exclusion (\texttt{participants}), the recorded trials (\texttt{trials}), the ratings
+(\texttt{ratings}), the end-of-phase answers (\texttt{end\_of\_phase},
+\texttt{probe\_responses}), the log-match codes (\texttt{coding}), and the power
+simulation (\texttt{power}); a pilot project is marked \texttt{"pilot": true}. Both versions of the tool read and write it. A file whose
+data are invented is marked \texttt{"synthetic": true}, and the tool shows a banner.
+
+\paragraph{The exported tables} (\emph{Download data for statistics software}; one row
+per\ldots):
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} P{3.2cm} L@{}}
+\toprule
+\textbf{File} & \textbf{One row per} & \textbf{Main columns} \\
+\midrule
+\fn{trials.csv} & trial & participant\_id, condition, phase\_position, phase\_label, trial, item\_id, robot\_decision, robot\_correct, planned\_correct, explanation\_id, action, own\_correct, own\_choice, rt\_s, choice\_rt\_s, read\_aloud, score\_change, valid, note \\
+\fn{ratings.csv} & participant, occasion, item & occasion (0 = baseline, then phase position), form, item, value (empty = Does Not Fit) \\
+\fn{end_of_phase.csv} & participant and phase & condition, occasion, phase\_label, estimate, ess1 to ess7 \\
+\fn{probe_responses.csv} & probe answer & condition, occasion, probe\_id, type, answer, key, correct, n\_options \\
+\fn{coding.csv} & explanation & explanation\_id, condition, item\_id, robot\_wrong, times\_shown, coder1, coder2, final, code\_used \\
+\fn{participants.csv} & participant & condition, phase\_order, comprehension\_passed, Form~4 answers, excluded, exclusion\_reason, notes \\
+\fn{per_phase.csv} & participant and phase & achieved\_reliability, over\_reliance, under\_reliance, appropriate, acceptance, timeouts, best\_strategy\_agreement, performance\_trust, estimate\_error, ess\_mean, probe\_accuracy, probe\_chance, probe\_accuracy\_prediction \\
+\fn{per_participant.csv} & participant & over\_reliance, under\_reliance, delta\_pt, pt\_slope, delta\_acceptance, delta\_accept\_right, delta\_accept\_wrong, abs\_estimate\_error, probe\_accuracy, probe\_accuracy\_prediction, ess\_mean, stake\_check, suspicion \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Missing values are empty cells; true and false are 1 and 0. Items and probe items can
+also be exported and imported as CSV files in tab \tab{3}.
+\begin{thebibliography}{99}
+\item[] \textbf{Cited in the paper}
+
+\bibitem{lee} J. D. Lee and K. A. See, ``Trust in automation: Designing for appropriate reliance,'' \emph{Hum. Factors}, vol.~46, no.~1, pp.~50--80, 2004.
+\bibitem{onnasch} L. Onnasch, E. Roesler, L. Robert, and E. de Visser, ``Trust(worthiness) issues with trust in human-robot interaction,'' \emph{ACM Trans. Hum.-Robot Interact.}, early access, 2025.
+\bibitem{chenSAT} J. Y. C. Chen, S. G. Lakhmani, K. Stowers, A. R. Selkowitz, J. L. Wright, and M. Barnes, ``Situation awareness-based agent transparency and human-autonomy teaming effectiveness,'' \emph{Theor. Issues Ergon. Sci.}, vol.~19, no.~3, pp.~259--282, 2018.
+\bibitem{hoffman} R. R. Hoffman, S. T. Mueller, G. Klein, and J. Litman, ``Measures for explainable AI: Explanation goodness, user satisfaction, mental models, curiosity, trust, and human-AI performance,'' \emph{Front. Comput. Sci.}, vol.~5, Art. no.~1096257, 2023.
+\bibitem{sanneman} L. Sanneman and J. A. Shah, ``The situation awareness framework for explainable AI (SAFE-AI) and human factors considerations for XAI systems,'' \emph{Int. J. Hum.-Comput. Interact.}, vol.~38, no.~18--20, pp.~1772--1788, 2022.
+\bibitem{nauta} M. Nauta et al., ``From anecdotal evidence to quantitative evaluation methods: A systematic review on evaluating explainable AI,'' \emph{ACM Comput. Surv.}, vol.~55, no.~13s, Art. no.~295, 2023.
+\bibitem{schemmer} M. Schemmer, N. K\"uhl, C. Benz, A. Bartos, and G. Satzger, ``Appropriate reliance on AI advice: Conceptualization and the effect of explanations,'' in \emph{Proc. 28th Int. Conf. Intell. User Interfaces}, 2023, pp.~410--422.
+\bibitem{vasconcelos} H. Vasconcelos, M. J\"orke, M. Grunde-McLaughlin, T. Gerstenberg, M. S. Bernstein, and R. Krishna, ``Explanations can reduce overreliance on AI systems during decision-making,'' \emph{Proc. ACM Hum.-Comput. Interact.}, vol.~7, no.~CSCW1, Art. no.~129, 2023.
+\bibitem{robocsk} R. Hidalgo, J. Parron, A. S. Varde, and W. Wang, ``Robo-CSK-Organizer: Commonsense knowledge to organize detected objects for multipurpose robots,'' in \emph{Proc. Int. IOT, Electron. Mechatronics Conf.}, vol.~1228, 2025, pp.~65--81.
+\bibitem{conti} C. J. Conti, A. S. Varde, and W. Wang, ``Robot action planning by commonsense knowledge in human-robot collaborative tasks,'' in \emph{Proc. IEEE Int. IOT, Electron. Mechatronics Conf.}, 2020.
+\bibitem{luebbers} M. B. Luebbers, A. Tabrez, K. S. Talanki, and B. Hayes, ``Recency bias in task performance history affects perceptions of robot competence and trustworthiness,'' in \emph{Proc. IEEE Int. Conf. Robot. Automat.}, 2024, pp.~11274--11280.
+\bibitem{rahimzadagan} N. Rahimzadagan, M. Vahs, I. Leite, and R. Stower, ``Drone fail me now: How drone failures affect trust and risk-taking decisions,'' in \emph{Companion Proc. ACM/IEEE Int. Conf. Hum.-Robot Interact.}, 2024, pp.~862--866.
+\bibitem{wachowiak} L. Wachowiak, A. Fenn, H. Kamran, A. Coles, O. Celiktutan, and G. Canal, ``When do people want an explanation from a robot?'' in \emph{Proc. ACM/IEEE Int. Conf. Hum.-Robot Interact.}, 2024, pp.~752--761.
+\bibitem{fischer2026} K. Fischer and M. Jel\'inek, ``Towards a systematic model of the effects of transparency utterances on calibrating trust in social robots,'' in \emph{Proc. ACM/IEEE Int. Conf. Hum.-Robot Interact.}, 2026, pp.~629--638.
+\bibitem{ullman} D. Ullman and B. F. Malle, ``MDMT: Multi-Dimensional Measure of Trust v2,'' manual, version 2025-09-01. [Online]. Available: \url{http://research.clps.brown.edu/SocCogSci/Measures/}
+\bibitem{stower} R. Stower, A. Gautier, M. Wozniak, P. Jensfelt, J. Tumova, and I. Leite, ``Take a chance on me: How robot performance and risk behaviour affects trust and risk-taking,'' in \emph{Proc. ACM/IEEE Int. Conf. Hum.-Robot Interact.}, 2025, pp.~391--399.
+\bibitem{angelopoulos} G. Angelopoulos, D. Lacroix, R. Wullenkord, A. Rossi, S. Rossi, and F. Eyssel, ``Measuring transparency in intelligent robots,'' \emph{Sci. Rep.}, vol.~15, Art. no.~43809, 2025.
+\bibitem{leichtmann} B. Leichtmann, V. Nitsch, and M. Mara, ``Crisis ahead? Why human-robot interaction user studies may have replicability problems and directions for improvement,'' \emph{Front. Robot. AI}, vol.~9, Art. no.~838116, 2022.
+\bibitem{baker} D. H. Baker et al., ``Power contours: Optimising sample size and precision in experimental psychology and human neuroscience,'' \emph{Psychol. Methods}, vol.~26, no.~3, pp.~295--314, 2021.
+\bibitem{millerj} J. Miller, ``How many participants? How many trials? Maximizing the power of reaction time studies,'' \emph{Behav. Res. Methods}, vol.~56, pp.~2398--2421, 2024.
+\bibitem{brysbaert} M. Brysbaert and M. Stevens, ``Power analysis and effect size in mixed effects models: A tutorial,'' \emph{J. Cogn.}, vol.~1, no.~1, Art. no.~9, 2018.
+\bibitem{huangli} X. Huang and Y. Li, ``Trust dampening and trust promoting: A dual-pathway of trust calibration in human-robot interaction,'' \emph{Adv. Psychol. Sci.}, vol.~32, no.~3, pp.~527--542, 2024 (in Chinese).
+\item[] \textbf{Added in this manual (not cited in the paper)}
+
+\bibitem{neggers} M. M. E. Neggers et al., ``Determining shape and size of personal space of a human when passed by a robot,'' \emph{Int. J. Soc. Robot.}, vol.~14, pp.~561--572, 2022.
+\bibitem{haney} J. M. Haney and C.-J. Liang, ``A literature review on safety perception and trust during human--robot interaction with autonomous mobile robots that apply to industrial environments,'' \emph{IISE Trans. Occup. Ergon. Hum. Factors}, vol.~12, no.~1--2, pp.~6--27, 2024.
+\bibitem{williams} E. J. Williams, ``Experimental designs balanced for the estimation of residual effects of treatments,'' \emph{Aust. J. Sci. Res.}, vol.~2, no.~2, pp.~149--168, 1949.
+\bibitem{nosek} B. A. Nosek, C. R. Ebersole, A. C. DeHaven, and D. T. Mellor, ``The preregistration revolution,'' \emph{Proc. Natl. Acad. Sci. USA}, vol.~115, no.~11, pp.~2600--2606, 2018.
+\bibitem{riek} L. D. Riek, ``Wizard of Oz studies in HRI: A systematic review and new reporting guidelines,'' \emph{J. Hum.-Robot Interact.}, vol.~1, no.~1, pp.~119--136, 2012.
+\bibitem{cohen} J. Cohen, ``A coefficient of agreement for nominal scales,'' \emph{Educ. Psychol. Meas.}, vol.~20, no.~1, pp.~37--46, 1960.
+\bibitem{bates} D. Bates, M. M\"achler, B. Bolker, and S. Walker, ``Fitting linear mixed-effects models using lme4,'' \emph{J. Stat. Softw.}, vol.~67, no.~1, pp.~1--48, 2015.
+\bibitem{barr} D. J. Barr, R. Levy, C. Scheepers, and H. J. Tily, ``Random effects structure for confirmatory hypothesis testing: Keep it maximal,'' \emph{J. Mem. Lang.}, vol.~68, no.~3, pp.~255--278, 2013.
+\bibitem{judd} C. M. Judd, J. Westfall, and D. A. Kenny, ``Treating stimuli as a random factor in social psychology: A new and comprehensive solution to a pervasive but largely ignored problem,'' \emph{J. Pers. Soc. Psychol.}, vol.~103, no.~1, pp.~54--69, 2012.
+\bibitem{julious} S. A. Julious, ``Sample size of 12 per group rule of thumb for a pilot study,'' \emph{Pharm. Stat.}, vol.~4, no.~4, pp.~287--291, 2005.
+\bibitem{browne} R. H. Browne, ``On the use of a pilot sample for sample size determination,'' \emph{Stat. Med.}, vol.~14, no.~17, pp.~1933--1940, 1995.
+\end{thebibliography}
+
+\end{document}

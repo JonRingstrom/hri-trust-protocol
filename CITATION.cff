@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite them as below. Once the accompanying paper is published, please cite the paper as well."
+title: "Evaluation Protocol for Trust and Robot Explanations in Human-Robot Collaboration: Manual, Forms, and Study Tool"
+type: software
+version: "3.23"
+authors:
+  - family-names: Ringstrom
+    given-names: Jon
+    orcid: "https://orcid.org/0009-0006-9872-7284"
+    affiliation: University of Southern Denmark
+  - family-names: Varde
+    given-names: Aparna S.
+    orcid: "https://orcid.org/0000-0002-3170-2510"
+    affiliation: University of Southern Denmark
+  - family-names: Heredia
+    given-names: Juan
+    orcid: "https://orcid.org/0000-0001-6024-0485"
+    affiliation: University of Southern Denmark
+abstract: "Manual, printable forms, and study tool for an evaluation protocol that meets six requirements (R1 to R6) for studies of trust, reliance, and robot explanations in human-robot collaboration."
+keywords:
+  - human-robot collaboration
+  - human-robot interaction
+  - trust measurement
+  - trust calibration
+  - evaluation protocol
+  - robot explanations
+repository-code: "https://github.com/JonRingstrom/hri-trust-protocol"
+# After the first Zenodo release, add its DOI:
+# doi: "10.5281/zenodo.XXXXXXX"

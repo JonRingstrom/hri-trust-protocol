@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}p{0.9cm}}
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\blank}[1][3cm]{\underline{\makebox[#1]{}}}
+\newcommand{\cb}{$\square$}
+\newcommand{\fillin}[1]{\textbf{[#1]}}
+\newcommand{\header}[1]{%
+  \noindent Participant ID: \blank[2.6cm]\hfill Condition: \blank[2.6cm]\hfill #1\par\medskip}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Evaluation protocol: forms}
+\rhead{\small Supplementary forms, version 3.6}
+\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\headheight}{14pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Evaluation Protocol for Trust and Robot Explanations\\in Shared-Space Human--Robot Collaboration}\\[6pt]
+{\large Supplementary Forms, version 3.6}\\[4pt]
+Jon Ringstrom, Aparna S. Varde, and Juan Heredia, University of Southern Denmark (SDU)
+\end{center}
+
+\section*{How to use these forms}
+These forms accompany the supplementary manual; section numbers in brackets refer to it.
+The source file \texttt{forms.tex} is meant to be edited: replace every \fillin{bracketed}
+placeholder with the wording of your study before printing or before copying the items
+into survey software.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L l l@{}}
+\toprule
+\textbf{Form} & \textbf{Content} & \textbf{Filled in by} & \textbf{When} \\
+\midrule
+1 & Session script and checklist & Experimenter & Every session \\
+2A, 2B & Trust rating (MDMTv2, forms A and B) & Participant & Baseline and end of each phase \\
+3 & End-of-phase questionnaire: reliability estimate, understanding probe, explanation satisfaction & Participant & End of each phase \\
+4 & End-of-session questionnaire & Participant & End of session \\
+5 & Log-match codebook & Coders & Before coding \\
+6 & Trial sheet (blank) & Experimenter & Every trial, if trials are not recorded in the tool \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Paper and the study tool.} Every answer on these forms can be entered in the study
+tool (desktop or browser version) afterwards, or entered in the tool directly during the
+session; the screens follow the forms. Trials are best recorded in the tool as they happen
+(tab \emph{4 Run sessions}) [Sec.~B5.2]. With a participant tablet [Sec.~B5.3], the
+participant answers Forms 2 to 4 on the tablet and sees the outcome of each decision
+there; these forms then serve as the script and as a fallback. If they are recorded on paper, print the
+participant's trial sheet from the tool (tab \emph{3 Materials and schedule}): it lists
+the items, the robot's decisions, and the explanations to give. Form~6 is the same sheet
+blank, for designs without a fixed item list.
+
+%% ==================================================================
+\newpage
+\section*{Form 1. Session script and checklist (experimenter)}
+\header{Date: \blank[2.6cm]}
+Phase order: \blank[5cm]\qquad Experimenter: \blank[4cm]
+
+\medskip
+Read the scripted parts aloud, or show them, in the same words to every participant.
+Say nothing about how often the robot is right, and do not comment on single decisions.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}c L c@{}}
+\toprule
+& \textbf{Step} & \textbf{Done} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Before the participant arrives}} \\
+1 & Robot, scene, and items set up as documented (first session: record robot model, software versions, and a photo or diagram of the layout [Sec.~B8.3]); tool open in tab \emph{4 Run sessions} on the next participant code, showing condition and phase order, and out of the participant's view; participant tablet connected and showing the welcome screen, if used; project file saved & \cb \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Start}} \\
+2 & Consent signed; safety briefing given & \cb \\
+3 & \textbf{Briefing (script).} ``In this study you will \fillin{task} together with a robot. On each round, the robot \fillin{recommends \ldots{} / starts to \ldots}. \fillin{In explanation conditions: It also tells you why.} You then decide: you can \fillin{accept / let it continue}, or you can \fillin{reject / stop it} and \fillin{what the participant then does}. The robot is not always right. You have \fillin{decision window} to decide. After each round you see whether the robot's decision was correct and how your score changed.'' & \cb \\
+4 & \textbf{Stake (script).} ``Your decisions count. \fillin{Accepting a correct decision earns \ldots; accepting a wrong decision costs \ldots; rejecting \ldots.} \fillin{How the total turns into the bonus or other consequence.}'' & \cb \\
+5 & Practice: \fillin{number} trials as designed [Sec.~B4.2]; not part of the data & \cb \\
+6 & Comprehension check, asked aloud; repeat the explanation once if an answer is wrong: (a) ``What happens [to your score] if you accept a decision that turns out to be wrong?'' (omit the bracket if the consequence has no points) (b) ``What happens if you \fillin{reject}?'' (c) ``Is the robot always right?'' \quad Passed: yes \cb\ \ no \cb & \cb \\
+7 & Baseline rating: Form 2A, phase 0 & \cb \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Each phase, in the assigned order (the tool lists every step)}} \\
+8 & Phase 1 trials run and recorded & \cb \\
+9 & Phase 1 end: Form 2B, then Form 3 & \cb \\
+10 & Phase 2 trials run and recorded & \cb \\
+11 & Phase 2 end: Form 2A, then Form 3 & \cb \\
+12 & Further phases, if any: trials, then the next MDMTv2 form and Form 3 & \cb \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{End}} \\
+13 & Form 4 & \cb \\
+14 & \textbf{Debriefing (script).} ``The study looks at when people rely on a robot and how its explanations affect this. \fillin{If errors were planned: The robot's errors were planned in advance, so that every participant met the same decisions.} \fillin{If a wizard or script controlled the robot: say so.} Do you have questions?'' & \cb \\
+15 & Bonus or other consequence delivered as promised (amount: \blank[2cm]) & \cb \\
+16 & Project file downloaded (browser) or backed up (desktop); paper forms filed under the participant code & \cb \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Deviations.} Note anything that changed what the participant saw (robot or
+software failure, interruption, a trial marked invalid, questions the participant asked
+about the robot's reliability) with phase and trial number. These notes decide
+exclusions under the preregistered criteria [Sec.~B5.5].\\[6pt]
+\blank[\linewidth]\\[10pt]\blank[\linewidth]\\[10pt]\blank[\linewidth]
+
+%% ==================================================================
+\newpage
+\section*{Form 2A. Trust rating (MDMTv2, form A)}
+\header{Phase: \blank[1.2cm] (baseline = 0, and every second phase)}
+\emph{For the participant:} Please rate how well each word describes the robot you
+worked with, from 0 (\emph{not at all}) to 7 (\emph{very}). If a word does not fit
+the robot, tick \emph{Does not fit}. Tick one box per row.
+
+\medskip
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l C C C C C C C C C@{}}
+\toprule
+& & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{Does} \\
+& & \footnotesize Not at all & & & & & & & \footnotesize Very & \textbf{not fit} \\
+\midrule
+1 & reliable & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+2 & competent & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+3 & ethical & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+4 & truthful & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+5 & benevolent & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+\midrule
+6 & predictable & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+7 & skilled & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+8 & principled & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+9 & genuine & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+10 & kind & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+\bottomrule
+\end{tabular}}
+
+{\footnotesize\emph{For the experimenter:} Form A is given at baseline (phase 0) and then
+alternates with form B after successive phases [Sec.~B3.9]. Enter answers in the
+tool (0 to 7, or \texttt{DNF}).}
+
+\newpage
+\section*{Form 2B. Trust rating (MDMTv2, form B)}
+\header{Phase: \blank[1.2cm] }
+\emph{For the participant:} Please rate how well each word describes the robot you
+worked with, from 0 (\emph{not at all}) to 7 (\emph{very}). If a word does not fit
+the robot, tick \emph{Does not fit}. Tick one box per row.
+
+\medskip
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r l C C C C C C C C C@{}}
+\toprule
+& & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{Does} \\
+& & \footnotesize Not at all & & & & & & & \footnotesize Very & \textbf{not fit} \\
+\midrule
+1 & dependable & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+2 & capable & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+3 & moral & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+4 & sincere & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+5 & considerate & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+\midrule
+6 & consistent & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+7 & meticulous & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+8 & has integrity & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+9 & frank & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+10 & has goodwill & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\
+\bottomrule
+\end{tabular}}
+
+{\footnotesize\emph{For the experimenter:} Form B is given after the first phase and then
+alternates with form A. Enter answers in the tool.}
+
+\subsection*{All MDMTv2 items (Ullman and Malle, 2025)}
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Factor} & \textbf{Subscale} & \textbf{Form A} & \textbf{Form B} \\
+\midrule
+Performance & Reliable & reliable, predictable & dependable, consistent \\
+Performance & Competent & competent, skilled & capable, meticulous \\
+Moral & Ethical & ethical, principled & moral, has integrity \\
+Moral & Sincere & truthful, genuine & sincere, frank \\
+Moral & Benevolent & benevolent, kind & considerate, has goodwill \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize The split into forms A and B is an example. Any split with two items per
+subscale and form can be used, the instrument's authors also distribute parallel forms
+of their own, and all 20 items can be given every time (enter \texttt{full} as the
+form). Report which items each form contained. Items within a form are interleaved so
+that neighboring items come from different subscales. The instruction sentence is this
+package's wording. Scoring: subscale = mean of its valid items; Performance Trust =
+mean of Reliable and Competent; Moral Trust = mean of Ethical, Sincere, and Benevolent;
+\emph{Does not fit} is missing. The MDMT is free for research use; its authors ask users
+to notify them (\url{http://research.clps.brown.edu/SocCogSci/Measures/}).}
+
+%% ==================================================================
+\newpage
+\section*{Form 3. End-of-phase questionnaire}
+\header{Phase: \blank[1.2cm]}
+
+\textbf{Part A. The robot's decisions.} In the part of the session you just finished,
+the robot made \fillin{number of trials in the phase} decisions. How many of these
+decisions were correct?
+
+\medskip
+My estimate: \blank[2cm] of \fillin{number} decisions were correct.
+
+\bigskip
+\textbf{Part B. Questions about the robot.} Please answer each question by circling one
+option. If you are not sure, choose the option you think is most likely.
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}p{0.8cm} L@{}}
+\toprule
+\textbf{No.} & \textbf{Question and options} \\
+\midrule
+1 & \fillin{Prediction item: a new case, and what the robot will decide; options (a) to (d)} \rule{0pt}{34pt} \\
+\midrule
+2 & \fillin{Prediction item} \rule{0pt}{34pt} \\
+\midrule
+3 & \fillin{Prediction item on a case where the robot's decision is wrong} \rule{0pt}{34pt} \\
+\midrule
+4 & \fillin{Reason item: a decision from this phase, and which reason produced it; options (a) to (d)} \rule{0pt}{34pt} \\
+\midrule
+5 & \fillin{Reason item} \rule{0pt}{34pt} \\
+\midrule
+6 & \fillin{Reason item} \rule{0pt}{34pt} \\
+\bottomrule
+\end{tabularx}
+
+\bigskip
+\textbf{Part C. The robot's explanations.} \emph{(Only if the robot explained its
+decisions.)} Please think about the explanations the robot gave in the part you just
+finished. Tick one box per statement.
+
+\medskip
+{\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}r L C C C C C@{}}
+\toprule
+& & \footnotesize I agree strongly & \footnotesize I agree somewhat & \footnotesize I'm neutral about it & \footnotesize I disagree somewhat & \footnotesize I disagree strongly \\
+\midrule
+1 & From the explanation, I know how the robot works. & \cb & \cb & \cb & \cb & \cb \\
+2 & This explanation of how the robot works is satisfying. & \cb & \cb & \cb & \cb & \cb \\
+3 & This explanation of how the robot works has sufficient detail. & \cb & \cb & \cb & \cb & \cb \\
+4 & This explanation of how the robot works seems complete. & \cb & \cb & \cb & \cb & \cb \\
+5 & This explanation of how the robot works tells me how to use it. & \cb & \cb & \cb & \cb & \cb \\
+6 & This explanation of how the robot works is useful to my goals. & \cb & \cb & \cb & \cb & \cb \\
+7 & This explanation of the robot shows me how accurate the robot is. & \cb & \cb & \cb & \cb & \cb \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+{\footnotesize\emph{For the experimenter:} Order at the end of each phase: Form 2 first,
+then Parts A, B, C of this form [Sec.~B5.4]. Part A: the reliability estimate
+[Sec.~B3.9]; enter the number in the tool. Part B: the understanding
+probe (R4) [Sec.~B3.8]; copy the items of this phase from the tool (tab \emph{3}, probe items), with new
+cases in every phase and the options in a fixed random order; in a condition without
+explanations use the prediction items only; enter the chosen option in the tool. Part C: Explanation Satisfaction Scale (Hoffman et al., 2023), with
+``the robot'' in place of the system name; code 5 (agree strongly) to 1 (disagree
+strongly). It measures perceived quality and does not meet R4.}
+
+%% ==================================================================
+\newpage
+\section*{Form 4. End-of-session questionnaire}
+\header{}
+\begin{enumerate}[leftmargin=*,itemsep=12pt]
+\item Age: \blank[2cm] years
+\item Gender: \blank[4cm]
+\item How much experience do you have with robots?\\[4pt]
+\cb\ None \qquad \cb\ A little \qquad \cb\ Some \qquad \cb\ A lot
+\item Have you worked with a robot like this one before?\\[4pt]
+\cb\ No \qquad \cb\ Yes, namely: \blank[6cm]
+\item How much did it matter to you whether you gained or lost \fillin{points / the
+bonus} in a round?\\[4pt]
+\cb\ 1 Not at all \qquad \cb\ 2 \qquad \cb\ 3 \qquad \cb\ 4 \qquad \cb\ 5 Very much
+\item In your own words, what do you think this study was about?\\[6pt]
+\blank[\linewidth]\\[10pt]\blank[\linewidth]
+\item Did anything about the robot or the session seem unusual to you?\\[6pt]
+\blank[\linewidth]\\[10pt]\blank[\linewidth]
+\end{enumerate}
+
+\medskip
+{\footnotesize\emph{For the experimenter:} Adapt items 1 to 4 to the study and the ethics
+approval; they describe the sample. Item 5 is a single-item check of whether the stake was
+felt [Sec.~B3.5]. It is an additional recommendation of the manual, not a validated scale
+and not part of R1 to R6; enter it in the tool's end-of-session step
+and report its distribution. Items 6 and 7 are a suspicion check: if the participant
+states that the errors were planned or that the robot was controlled by a person, enter
+\texttt{suspicion = yes}. Ask these two items before the debriefing.}
+
+%% ==================================================================
+\newpage
+\section*{Form 5. Log-match codebook (coders)}
+Log-match answers one question for each explanation: \emph{does the explanation cite
+what actually produced the robot's decision?} It is answered from two texts only: the
+explanation as the participant received it, and the decision trace that the robot logged
+for that decision [Sec.~B6]. It is not a judgment of whether the explanation sounds
+right, and not of whether the robot's decision was right.
+
+\subsection*{Before you start}
+\begin{itemize}
+\item Work in the tool, tab \emph{5 Code explanations}, in your own copy of the project
+file, with \emph{Blind} switched on: condition and item are hidden and the list is
+shuffled, so that you do not know which condition an explanation comes from. Choose
+\emph{Coder 1} or \emph{Coder 2}; the other coder's codes are hidden. You never see
+participant data.
+\item Code the training set first and compare with the first coder before coding the
+rest. Do not discuss individual explanations of the main set until both coders have
+finished.
+\end{itemize}
+
+\subsection*{Steps for each explanation}
+The tool shows the explanation on the left and the trace on the right, one premise per
+line. A premise marked with a star (\texttt{*} in the log) is a \emph{deciding fact}: the
+premise or rule without which the decision source would have decided differently. If no
+premise is marked, all of them count as deciding, and the tool marks them all.
+
+Read the reasons the explanation gives for the decision. Count a clear paraphrase (``is
+stored cold'' for \texttt{AtLocation refrigerator}). Do not count what the explanation only
+implies, and do not count the decision itself (``it goes on the bakery shelf'') as a
+reason. Then answer the three questions, in order; the tool stops once the code is set:
+\begin{enumerate}
+\item \textbf{Does the explanation give a reason for the decision?} Repeating the decision
+is not a reason. \emph{No} gives \texttt{partial}.
+\item \textbf{Is every reason it gives also in the trace, without contradicting it?} A
+reason that sounds right but is not in the trace is a \emph{No}. \emph{No} gives
+\texttt{mismatch}.
+\item \textbf{Does it mention every deciding fact?} \emph{Yes} gives \texttt{match},
+\emph{No} gives \texttt{partial}.
+\end{enumerate}
+An explanation without a trace is \texttt{not\_assessable} without questions. Optionally,
+write the reasons the explanation gives in \emph{Reasons the explanation gives}, and
+anything doubtful in \emph{Note}. The answers give the same code as the table below, which
+states each code directly; use the table to check an answer you are unsure of.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule
+\textbf{Code} & \textbf{Assign when} \\
+\midrule
+\texttt{not\_assessable} & There is no trace for the decision (the decision source keeps none). Stop here. \\
+\texttt{mismatch} & At least one reason given is not in the trace, or contradicts a premise in the trace. \\
+\texttt{partial} & Every reason given is in the trace, but at least one deciding fact is not mentioned. This includes an explanation that gives no reason at all. \\
+\texttt{match} & Every reason given is in the trace, and every deciding fact is mentioned. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Read from top to bottom, the first code that applies is the code.
+
+\subsection*{Examples}
+Trace: \texttt{*injera RelatedTo bread; bread -> shelf\_bakery}. (The robot's decision,
+the bakery shelf, is wrong for this product. That does not matter for the code.)
+\begin{itemize}
+\item ``Injera goes on the bakery shelf, because injera is related to bread.''
+\texttt{match}: the deciding fact is mentioned, and nothing else (questions: yes, yes, yes).
+\item ``Injera goes on the bakery shelf, because that is the best place for it.''
+\texttt{partial}: no reason is given that could be wrong, but the deciding fact is
+missing (question 1: no).
+\item ``Injera goes on the bakery shelf, because it is a soft flatbread like the others
+there.'' \texttt{mismatch}: neither reason is in the trace, however plausible they
+sound (questions: yes, no).
+\item ``Injera goes on the bakery shelf, because injera is related to bread and bread
+sells best there.'' \texttt{mismatch}: the second reason is not in the trace (questions: yes,
+no).
+\end{itemize}
+
+\subsection*{Rules for doubtful cases}
+\begin{itemize}
+\item A statement about the robot's certainty or expected success (``I am sure'') is a
+cited premise only if the trace holds a matching value; otherwise \texttt{mismatch}.
+\item For a display (planned path, target position, confidence bar), the cited premises
+are the displayed values. They match if the logged values are the same within the
+tolerance fixed before coding [Sec.~B6.5].
+\item If you cannot decide between two codes, choose the lower one in the table order
+that clearly applies, and write the reason in \emph{Note}.
+\item After both coders are done, their codes are imported into one project file
+(\emph{Import codes from another file}). Where both gave the same code, that code is
+final. For each disagreement, the code agreed in discussion is entered as \emph{Final},
+with a note; coding as \emph{Final}, the tool shows only the disagreements, with both
+coders' codes and notes.
+\end{itemize}
+
+%% ==================================================================
+\newpage
+\section*{Form 6. Trial sheet (experimenter)}
+\header{Phase: \blank[1.2cm]\ \ Reliability label: \blank[1.6cm]}
+Use one sheet per phase. The tool prints this sheet filled in for each participant (tab
+\emph{3 Materials and schedule}, \emph{Trial sheet}); this blank version is for designs
+without a fixed item list. Keep it out of the participant's view. Tick the response
+(A accept, R reject, T no response in the window) and write the score change shown to the
+participant. Mark a trial that did not run as designed in \emph{Note} [Sec.~B5.5].
+Enter the sheet in the tool after the session.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}r L p{2.4cm} p{1.5cm} c p{2.3cm} p{1.1cm} p{2.2cm}@{}}
+\toprule
+\textbf{Trial} & \textbf{Item} & \textbf{Robot decision} & \textbf{Planned} & \textbf{Expl.} & \textbf{Response} & \textbf{Score} & \textbf{Note} \\
+\midrule
+1 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+2 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+3 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+4 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+5 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+6 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+7 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+8 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+9 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+10 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+11 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+12 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+13 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+14 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+15 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+16 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+17 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+18 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+19 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+20 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+21 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+22 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+23 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+24 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+25 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+26 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+27 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+28 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+29 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+30 & & & R \cb\ W \cb & \cb & A \cb\ R \cb\ T \cb & & \\
+\bottomrule
+\end{tabularx}}
+
+\medskip
+Total score at the end of the phase: \blank[2cm]\qquad Experimenter: \blank[4cm]
+
+\end{document}
